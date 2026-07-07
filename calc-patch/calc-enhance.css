@@ -1,0 +1,52 @@
+/* calc-enhance.css — стили дополнений калькулятора + мобильные правки.
+   Подключать после calc.css. Неймспейс pgx-*, чужие классы не трогаем
+   (кроме секции @media внизу). */
+
+.pgx-price {
+  margin: 6px 0 2px;
+  font-size: 0.95rem;
+  color: #ea580c;
+}
+.pgx-price strong { font-size: 1.05rem; }
+.pgx-price-note { display: block; font-size: 0.75rem; color: #8a92a3; }
+
+#pgx-kits { margin-top: 1rem; border-top: 1px solid #e3e7ee; padding-top: 1rem; }
+.pgx-kits-head { font-weight: 800; font-size: 1.05rem; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pgx-kits-term { font-size: 0.8rem; color: #16a34a; font-weight: 700; }
+.pgx-kits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.pgx-kit { border: 1.5px solid #e3e7ee; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; background: #fff; }
+.pgx-kit--hl { border-color: #f97316; }
+.pgx-kit-name { font-weight: 800; }
+.pgx-kit-desc { font-size: 0.8rem; color: #5b6474; margin: 4px 0 8px; flex: 1; }
+.pgx-kit-price { font-weight: 800; color: #ea580c; margin-bottom: 8px; }
+.pgx-kit-btn {
+  text-align: center; padding: 8px 10px; border-radius: 10px;
+  border: 1.5px solid #f97316; color: #f97316; font-weight: 700;
+  font-size: 0.85rem; text-decoration: none;
+}
+.pgx-kit-btn:hover { background: rgba(249, 115, 22, 0.08); }
+.pgx-kits-foot { margin-top: 8px; font-size: 0.85rem; }
+.pgx-kits-foot a { color: #f97316; }
+
+#pgx-share {
+  margin-top: 0.8rem; padding: 8px 14px; border-radius: 10px;
+  border: 1px dashed #cbd5e1; background: transparent; color: #5b6474;
+  font-size: 0.85rem; cursor: pointer;
+}
+#pgx-share:hover { border-color: #f97316; color: #f97316; }
+
+/* --- Мобильные правки калькулятора --- */
+@media (max-width: 760px) {
+  .pgx-kits-grid { grid-template-columns: 1fr; }
+
+  /* двухколоночные контейнеры вкладок — в одну колонку */
+  .tab-panel .container { grid-template-columns: 1fr !important; }
+
+  /* кнопки вкладок — горизонтальный скролл без переноса */
+  .tabs-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; }
+  .tab-btn { white-space: nowrap; }
+
+  /* поля и таблицы */
+  .card_calculator input, .card_calculator select { font-size: 16px; } /* без зума iOS */
+  .card_calculator table { display: block; overflow-x: auto; }
+}
