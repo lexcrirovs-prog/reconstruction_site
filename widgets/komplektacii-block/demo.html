@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демо: виджет «Комплектации + 3D» для карточки товара</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fa; }
+    .fake-page { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+    .fake-block { background: #fff; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 24px; margin-bottom: 20px; color: #94a3b8; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="fake-page">
+    <div class="fake-block">↑ Здесь — существующий контент карточки товара kotelpremium.ru (характеристики, чертежи) ↑</div>
+
+    <!-- ВСТАВКА ДЛЯ ПОДРЯДЧИКА: две строки ниже -->
+    <div id="pg-kits-widget" data-model="s2000" data-pressure="8"></div>
+    <script src="widget.js" defer></script>
+    <!-- КОНЕЦ ВСТАВКИ -->
+
+    <div class="fake-block">↓ Здесь — форма заказа и футер карточки ↓</div>
+  </div>
+</body>
+</html>

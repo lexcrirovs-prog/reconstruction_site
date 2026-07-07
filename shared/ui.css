@@ -1,0 +1,106 @@
+/* Общий стиль страниц связки подбора котла.
+   Нейтральный «инженерный» вид: тёмно-синий текст, оранжевый акцент
+   (как на лендинге комплектаций), крупные карточки, мобильный-first. */
+
+:root {
+  --ink: #16213a;
+  --muted: #5b6474;
+  --muted-2: #8a92a3;
+  --line: #e3e7ee;
+  --surface: #ffffff;
+  --surface-2: #f5f7fa;
+  --orange: #f97316;
+  --orange-dark: #ea580c;
+  --green: #16a34a;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(22, 33, 58, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--surface-2);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.page-header { margin-bottom: 20px; }
+.page-header .eyebrow {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--orange);
+}
+.page-header h1 { margin: 6px 0 8px; font-size: clamp(26px, 4.5vw, 40px); line-height: 1.15; }
+.page-header .sub { color: var(--muted); font-size: 17px; max-width: 640px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 20px; border-radius: 12px; border: none; cursor: pointer;
+  font-size: 15px; font-weight: 700; text-decoration: none; transition: 0.2s;
+}
+.btn-primary { background: var(--orange); color: #fff; }
+.btn-primary:hover { background: var(--orange-dark); }
+.btn-outline { background: transparent; color: var(--orange); border: 1.5px solid var(--orange); }
+.btn-outline:hover { background: rgba(249, 115, 22, 0.08); }
+.btn-ghost { background: transparent; color: var(--muted); text-decoration: underline; }
+
+.badge {
+  display: inline-block; padding: 4px 10px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700;
+}
+.badge-price { background: #fff7ed; color: var(--orange-dark); border: 1px solid #fed7aa; }
+.badge-term { background: #f0fdf4; color: var(--green); border: 1px solid #bbf7d0; }
+
+.field { display: block; margin-bottom: 14px; }
+.field > span {
+  display: block; margin-bottom: 6px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--muted);
+}
+.field input, .field select, .field textarea {
+  width: 100%; padding: 12px 14px; font-size: 16px; color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface);
+  font-family: inherit;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--orange);
+}
+
+.note { font-size: 13.5px; color: var(--muted-2); }
+.hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 760px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+table.spec { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.spec td, table.spec th {
+  padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left;
+}
+table.spec td:first-child { color: var(--muted); width: 55%; }
+table.spec tr:last-child td { border-bottom: none; }
+
+/* Плашка «следующий шаг воронки» внизу страниц */
+.next-steps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
