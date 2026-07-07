@@ -64,5 +64,7 @@ export function estimatePrice({ modelId, count = 1, kitKey = 'standard', addons 
   }
 
   const total = parts.reduce((s, p) => s + (p.price || 0), 0)
-  return { model, kit, count, parts, total }
+  // опции без прайса («по подбору») — в сумму не входят, но показываются отдельно
+  const onRequest = parts.filter((p) => p.price === null).map((p) => p.label)
+  return { model, kit, count, parts, total, onRequest }
 }

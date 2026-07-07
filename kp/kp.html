@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Предварительное коммерческое предложение | «Премиум Газ»</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root { --ink: #16213a; --muted: #5b6474; --line: #d8dde6; --orange: #ea580c; --green: #15803d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: var(--ink); background: #eef1f5; }
+
+    .toolbar { position: sticky; top: 0; background: #16213a; color: #fff; padding: 10px 16px; display: flex; gap: 12px; align-items: center; justify-content: center; z-index: 5; }
+    .toolbar button { padding: 9px 18px; border-radius: 10px; border: none; background: #f97316; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .toolbar span { font-size: 13px; opacity: 0.8; }
+
+    .sheet { max-width: 800px; margin: 20px auto; background: #fff; padding: 40px 44px; box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+
+    .kp-head { display: flex; justify-content: space-between; gap: 16px; border-bottom: 3px solid var(--orange); padding-bottom: 14px; }
+    .kp-brand { font-size: 22px; font-weight: 800; }
+    .kp-brand small { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .kp-meta { text-align: right; font-size: 13px; color: var(--muted); }
+
+    h1 { font-size: 21px; margin: 22px 0 4px; }
+    .kp-sub { color: var(--muted); font-size: 13.5px; margin: 0 0 18px; }
+
+    h2 { font-size: 15px; margin: 22px 0 8px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    td, th { padding: 8px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #f5f7fa; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    td.num { text-align: right; white-space: nowrap; }
+
+    .total-row td { font-weight: 800; font-size: 16px; }
+    .total-row .price { color: var(--orange); }
+    .term { color: var(--green); font-weight: 800; }
+
+    .kp-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+    .kp-next { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; margin-top: 18px; }
+    .kp-refs li { font-size: 13.5px; margin: 4px 0; }
+    .kp-contacts { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    @media print {
+      .toolbar { display: none; }
+      body { background: #fff; }
+      .sheet { box-shadow: none; margin: 0; padding: 10mm 12mm; max-width: none; }
+      @page { size: A4; margin: 8mm; }
+    }
+    @media (max-width: 640px) { .sheet { padding: 20px 16px; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="window.print()">Сохранить в PDF / Распечатать</button>
+    <span>В диалоге печати выберите «Сохранить как PDF»</span>
+  </div>
+
+  <div class="sheet" id="sheet">Загрузка…</div>
+
+  <script type="module">
+    import { STEAM_BOILERS, KITS, ADDONS, DELIVERY, CONTACTS, LINKS, fmtPrice } from '../shared/data.js'
+    import { estimatePrice } from '../shared/boiler-selection.js'
+
+    const q = new URLSearchParams(location.search)
+    const modelId = q.get('model') || 's2000'
+    const count = parseInt(q.get('count'), 10) || 1
+    const kitKey = KITS[q.get('kit')] ? q.get('kit') : 'comfort'
+    const addons = (q.get('a') || '').split(',').filter((a) => ADDONS[a])
+    const capacity = q.get('d')
+    const pressure = q.get('pr') === 'other' ? 'нестандартное (уточняется)' : (q.get('pr') || '8') + ' бар'
+    const industry = q.get('i')
+    const clientName = q.get('name')
+
+    const est = estimatePrice({ modelId, count, kitKey, addons })
+    const kit = KITS[kitKey]
+    const today = new Date().toLocaleDateString('ru-RU')
+    const validTill = new Date(Date.now() + 14 * 864e5).toLocaleDateString('ru-RU')
+
+    const rows = est.parts.map((p) =>
+      `<tr><td>${p.label}</td><td class="num">${p.price ? fmtPrice(p.price) : 'по подбору'}</td></tr>`).join('')
+
+    const kitBullets = kit.bullets.map((b) => `<li>${b}</li>`).join('')
+    const addonRows = addons.map((a) => `<li><b>${ADDONS[a].label}.</b> ${ADDONS[a].benefit}</li>`).join('')
+
+    document.getElementById('sheet').innerHTML = `
+      <div class="kp-head">
+        <div class="kp-brand">Завод «Премиум Газ»<small>Производство паровых и водогрейных котлов · г. Энгельс</small></div>
+        <div class="kp-meta">Предварительное КП<br>от ${today}<br>действительно до ${validTill}</div>
+      </div>
+
+      <h1>Паровая котельная установка ${est.model.name}${count > 1 ? ' × ' + count : ''}</h1>
+      <p class="kp-sub">${clientName ? 'Подготовлено для: ' + clientName + '. ' : ''}${industry ? 'Производство: ' + industry + '. ' : ''}${capacity ? 'Требуемая паропроизводительность: ' + Number(capacity).toLocaleString('ru-RU') + ' кг/ч, давление ' + pressure + '.' : ''}</p>
+
+      <h2>Состав и ориентировочная стоимость</h2>
+      <table>
+        <tr><th>Позиция</th><th style="width:160px">Стоимость</th></tr>
+        ${rows}
+        <tr class="total-row"><td>Итого, ориентировочно</td><td class="num price">от ${fmtPrice(est.total)}</td></tr>
+        <tr><td>Срок поставки и пуска</td><td class="num term">${DELIVERY.daysToLaunch} дней</td></tr>
+      </table>
+      <p class="kp-note">Цены ориентировочные, без доставки${est.onRequest.length ? '; позиции «' + est.onRequest.join('», «') + '» подбираются по параметрам объекта' : ''}.
+        Точная стоимость фиксируется в договоре после заполнения опросного листа. ${DELIVERY.note}</p>
+
+      <h2>Комплектация «${kit.label}» — ${kit.tagline}</h2>
+      <p style="font-size:13.5px;margin:0 0 6px">${kit.summary}</p>
+      <ul class="kp-refs" style="margin:6px 0">${kitBullets}</ul>
+      ${addons.length ? '<h2>Выбранные опции</h2><ul class="kp-refs">' + addonRows + '</ul>' : ''}
+
+      <h2>Почему «Премиум Газ»</h2>
+      <ul class="kp-refs">
+        <li>Котёл собирается и испытывается на заводе как единое изделие — на объекте только подключение по фланцам.</li>
+        <li>Гарантия от 2 лет, срок службы 20 лет, сертификация ТР ТС.</li>
+        <li>Более 45 работающих объектов по России: пищевые производства, деревообработка, ЖКХ
+            (карта объектов: kotelpremium.ru/map).</li>
+      </ul>
+
+      <div class="kp-next"><b>Что дальше?</b> Чтобы получить точное КП с фиксированной ценой, заполните опросный лист
+        (5 минут): <b>${LINKS.site.replace('https://', '')}</b> → «Опросный лист», или позвоните — инженер заполнит его с вами по телефону.</div>
+
+      <div class="kp-contacts">
+        <span><b>${CONTACTS.phone}</b> · ${CONTACTS.email}</span>
+        <span>${CONTACTS.factory} · ${LINKS.site.replace('https://', '')}</span>
+      </div>
+    `
+    document.title = 'КП ' + est.model.name + ' — Премиум Газ'
+  </script>
+</body>
+</html>

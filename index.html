@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тестовая связка «подбор котла» — Премиум Газ</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="shared/ui.css">
+  <style>
+    .hub a.card { display: block; text-decoration: none; color: var(--ink); margin-bottom: 12px; transition: 0.15s; }
+    .hub a.card:hover { border-color: var(--orange); }
+    .hub b { font-size: 17px; }
+    .hub p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; }
+    .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange); }
+  </style>
+</head>
+<body>
+  <div class="page hub">
+    <header class="page-header">
+      <div class="eyebrow">reconstruction_site · тестовый стенд</div>
+      <h1>Связка «подбор котла» для kotelpremium.ru</h1>
+      <p class="sub">Новые страницы и виджеты воронки. После проверки переносятся подрядчиком
+        на основной сайт по инструкции <a href="docs/INTEGRATION.md">docs/INTEGRATION.md</a> (в репозитории).</p>
+    </header>
+
+    <a class="card" href="podbor/"><span class="tag">Новая страница</span><br><b>Подбор котла за 2 минуты (квиз)</b>
+      <p>6 вопросов → модель + комплектация + цена «от» + срок + предварительное КП. Для собственника и ГИ.</p></a>
+
+    <a class="card" href="kp/kp.html?model=s2000&count=1&kit=comfort&d=2000&pr=8"><span class="tag">Сервис</span><br><b>Предварительное КП (печатный бланк)</b>
+      <p>Генерируется из квиза; пример — по ссылке. «Сохранить в PDF» через печать браузера.</p></a>
+
+    <a class="card" href="product-template/"><span class="tag">Шаблон для переноса</span><br><b>Эталонная карточка товара (S-2000)</b>
+      <p>Таблица характеристик, цена «от», комплектации с 3D, блок проектировщика, FAQ, форма.</p></a>
+
+    <a class="card" href="proektirovshchiku/"><span class="tag">Новая страница</span><br><b>Для проектировщика</b>
+      <p>Все DWG/паспорта 18 SKU одной таблицей, типовые данные для проекта, запрос техотделу.</p></a>
+
+    <a class="card" href="oprosnyj-list/"><span class="tag">Новая страница</span><br><b>Опросный лист онлайн</b>
+      <p>5 разделов, автозаполнение из подбора/3D, отправка инженеру + копия клиенту.</p></a>
+
+    <a class="card" href="widgets/komplektacii-block/demo.html"><span class="tag">Виджет</span><br><b>«Комплектации + 3D» для карточек товара</b>
+      <p>Самодостаточный блок для вставки на существующие карточки kotelpremium.ru (демо).</p></a>
+
+    <hr class="hr">
+    <p class="note">Связанные внешние части: <a href="https://kotelgavno.ru/komplektacii3/" target="_blank" rel="noopener">3D-конфигуратор</a> ·
+      <a href="https://kotelgavno.ru/komplcldcld2/" target="_blank" rel="noopener">лендинг комплектаций</a> ·
+      <a href="https://kotelpremium.ru/calc" target="_blank" rel="noopener">калькулятор</a> (патч в calc-patch/).</p>
+  </div>
+</body>
+</html>

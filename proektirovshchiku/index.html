@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проектировщику: DWG, паспорта, опросный лист — паровые котлы PREMIUM S | «Премиум Газ»</title>
+  <meta name="description" content="Все материалы для проектирования котельной с котлами PREMIUM S на одной странице: чертежи DWG и 3D, паспорта, опросный лист, паровая таблица.">
+  <link rel="stylesheet" href="../shared/ui.css">
+  <style>
+    table.docs { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    table.docs th, table.docs td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    table.docs th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    table.docs a { color: var(--orange); text-decoration: none; font-weight: 600; white-space: nowrap; }
+    table.docs a:hover { text-decoration: underline; }
+    .docs-wrap { overflow-x: auto; }
+    .tool-grid a.card { display: block; text-decoration: none; color: var(--ink); transition: 0.15s; }
+    .tool-grid a.card:hover { border-color: var(--orange); }
+    .tool-grid b { display: block; margin-bottom: 4px; }
+    .tool-grid span { font-size: 13.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="eyebrow">Завод «Премиум Газ»</div>
+      <h1>Для проектировщика</h1>
+      <p class="sub">Всё для раздела ТМ/КМ на одной странице: чертежи, паспорта с присоединительными
+        размерами, опросный лист и инженерные инструменты. Без регистрации и запросов «на почту».</p>
+    </header>
+
+    <div class="grid-3 tool-grid" style="margin-bottom:22px">
+      <a class="card" href="../oprosnyj-list/"><b>✎ Опросный лист онлайн</b><span>5 минут — и завод считает точное КП. Можно приложить свой файл.</span></a>
+      <a class="card" href="https://kotelpremium.ru/calc" target="_blank" rel="noopener"><b>🧮 Инженерный калькулятор</b><span>Паровая таблица (IAPWS-IF97), конвертер единиц, расход газа, подбор котла.</span></a>
+      <a class="card" href="https://kotelgavno.ru/komplektacii3/" target="_blank" rel="noopener"><b>◼ 3D-обзор комплектаций</b><span>Каждый элемент обвязки на модели котла: датчики, продувка, автоматика.</span></a>
+    </div>
+
+    <h2 style="font-size:21px;margin:0 0 10px">Чертежи и паспорта PREMIUM S (500–5000 кг/ч)</h2>
+    <div class="card docs-wrap">
+      <table class="docs">
+        <tr><th>Модель</th><th>Давление</th><th>DWG + 3D</th><th>Паспорт (PDF)</th><th>Техдокументация</th><th>Карточка</th></tr>
+        <tbody id="docRows"></tbody>
+      </table>
+    </div>
+    <p class="note">Файлы размещены на kotelpremium.ru. Паспорт содержит габаритные и присоединительные
+      размеры, схему установки горелки и требования к монтажу.</p>
+
+    <h2 style="font-size:21px;margin:26px 0 10px">Типовые данные для проекта</h2>
+    <div class="card">
+      <table class="spec">
+        <tr><td>Серия</td><td>PREMIUM S — жаротрубные паровые котлы, 500–5000 кг/ч (до 15 000 кг/ч под заказ)</td></tr>
+        <tr><td>Рабочее давление</td><td>0,8 МПа (8 бар) или 1,2 МПа (12 бар); нестандартное — по запросу</td></tr>
+        <tr><td>Теплоноситель</td><td>насыщенный пар 175 °C (8 бар) / 192 °C (12 бар)</td></tr>
+        <tr><td>Топливо</td><td>природный газ (типовое), дизель — по подбору горелки</td></tr>
+        <tr><td>КПД</td><td>92% (до 95% с экономайзером)</td></tr>
+        <tr><td>Автоматика</td><td>релейная («Стандарт») / ПР200 + Modbus («Комфорт») / ПЛК с самодиагностикой («Комфорт+»)</td></tr>
+        <tr><td>Резервирование</td><td>питательные насосы 2×100% в составе деаэраторной установки; резервный котёл — по требованию непрерывности</td></tr>
+        <tr><td>Нормативы</td><td>изготовление и испытания на заводе, сертификация ТР ТС; проектирование по ФНП ОРПД, СП 89.13330</td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <b>Нужны данные, которых нет на странице?</b>
+      <p class="note" style="margin:6px 0 12px">BIM-семейства, нестандартное давление, компоновка под ваше помещение,
+        схемы обвязки под конкретный проект — техотдел завода отвечает проектировщикам напрямую.</p>
+      <form id="techForm" class="grid-2">
+        <label class="field"><span>Как к вам обращаться *</span><input name="name" required></label>
+        <label class="field"><span>Телефон *</span><input name="phone" type="tel" required></label>
+        <label class="field" style="grid-column:1/-1"><span>Что нужно</span><textarea name="q" rows="3" placeholder="Например: семейство Revit на S-2000, схема обвязки каскада 2×S-3000…"></textarea></label>
+        <div style="grid-column:1/-1"><button class="btn btn-primary" type="submit">Запросить у техотдела</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { LINKS } from '../shared/data.js'
+    import { sendLead } from '../shared/lead.js'
+
+    // ссылки собраны с карточек kotelpremium.ru (07.2026)
+    const DOCS = [
+      ['s500','8','68caad811315a-PREMIUMS500dwg.zip','6752b945e4615-PR50001001S.pdf','661531b7f18d5-PR50001001S.zip'],
+      ['s500','12','68caafffc8786-PREMIUMS500dwg.zip','6752b9a3f10d2-PR50001001S.pdf','661531c5d3c7c-PR50001001S.zip'],
+      ['s1000','8','68caad977ee63-PREMIUMS1000dwg.zip','6752bb1208125-PR100001001S.pdf','661531d64be6d-PR100001001S.zip'],
+      ['s1000','12','68cab013b0030-PREMIUMS1000dwg.zip','6752bbce153c8-PR100001001S.pdf','661531e8c4025-PR100001001S.zip'],
+      ['s1500','8','68caadaad94dd-PREMIUMS1500dwg.zip','6752cddfee93f-PR150001001S.pdf','661531f9e24b4-PR150001001S.zip'],
+      ['s1500','12','68cab0316593b-PREMIUMS1500dwg.zip','6752ce64a5219-PR150001001S.pdf','6615322d335bb-PR150001001S.zip'],
+      ['s2000','8','68caadbadda3d-PREMIUMS2000dwg.zip','6752ceb6db3a1-PR200001001S.pdf','6615324d70c86-PR200001001S.zip'],
+      ['s2000','12','68cab049c671e-PREMIUMS2000dwg.zip','6752cefd520ea-PR200001001S.pdf','6615325ee1dd8-PR200001001S.zip'],
+      ['s2500','8','68caadcc5a1f4-PREMIUMS2500dwg.zip','6752cf46c9613-PR250001001S.pdf','6615326ee2c1a-PR250001001S.zip'],
+      ['s2500','12','68cab05b5c9b8-PREMIUMS2500dwg.zip','6752cf838a9b5-PR250001001S.pdf','6615327eecc18-PR250001001S.zip'],
+      ['s3000','8','68caadf303224-PREMIUMS3000dwg.zip','6752cfcb80235-PR300001001S.pdf','6615328ea3d95-PR300001001S.zip'],
+      ['s3000','12','68cab06bd4093-PREMIUMS3000dwg.zip','6752d00088bdf-PR300001001S.pdf','6615329911e80-PR300001001S.zip'],
+      ['s3500','8','68caae04dfcf2-PREMIUMS3500dwg.zip','6752d0419d6c0-PR350001001S.pdf','661532a7f0263-PR350001001S.zip'],
+      ['s3500','12','68cab07b21766-PREMIUMS3500dwg.zip','6752d07685698-PR350001001S.pdf','661532b655e83-PR350001001S.zip'],
+      ['s4000','8','68caae1643bb1-PREMIUMS4000dwg.zip','6752d26729a63-PR400001001S.pdf','661532df2ce3b-PR400001001S.zip'],
+      ['s4000','12','68cab08a69472-PREMIUMS4000dwg.zip','6752d28099c81-PR400001001S.pdf','661532f0abfcd-PR400001001S.zip'],
+      ['s5000','8','68caae2852aa4-PREMIUMS5000dwg.zip','6752d3028deae-PR500001001S.pdf','6615331497e2b-PR500001001S.zip'],
+      ['s5000','12','68cab0a16ec33-PREMIUMS5000dwg.zip','6752d31a8123c-PR500001001S.pdf','661533200af37-PR500001001S.zip'],
+    ]
+
+    const U = 'https://kotelpremium.ru/upload/'
+    document.getElementById('docRows').innerHTML = DOCS.map(([id, bar, dwg, pdf, zip]) => {
+      const size = id.replace('s', '')
+      const card = `${LINKS.site}/katalog/parovye-kotly/premium-s-${size}-${bar}-bar`
+      return `<tr>
+        <td><b>PREMIUM S-${size}</b></td><td>${bar} бар</td>
+        <td><a href="${U}${dwg}" target="_blank" rel="noopener">⬇ DWG</a></td>
+        <td><a href="${U}${pdf}" target="_blank" rel="noopener">⬇ PDF</a></td>
+        <td><a href="${U}${zip}" target="_blank" rel="noopener">⬇ ZIP</a></td>
+        <td><a href="${card}" target="_blank" rel="noopener">открыть →</a></td>
+      </tr>`
+    }).join('')
+
+    document.getElementById('techForm').addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const f = new FormData(e.target)
+      const ok = await sendLead({
+        name: f.get('name'), phone: f.get('phone'),
+        context: 'proektirovshchik-request',
+        payload: { 'Запрос техотделу': f.get('q') || '—' },
+      })
+      alert(ok ? 'Запрос отправлен в техотдел!' : 'Не удалось отправить — напишите на premium-gas@mail.ru')
+      if (ok) e.target.reset()
+    })
+  </script>
+</body>
+</html>
