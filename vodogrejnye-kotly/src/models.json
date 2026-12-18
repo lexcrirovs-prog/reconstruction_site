@@ -1,0 +1,501 @@
+[
+  {
+    "series": "C",
+    "name": "C-250",
+    "power": 250,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      1815,
+      1080,
+      1180
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-250",
+    "min": 55000000
+  },
+  {
+    "series": "C",
+    "name": "C-500",
+    "power": 500,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      2070,
+      1242,
+      1380
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-500",
+    "min": 70000000
+  },
+  {
+    "series": "C",
+    "name": "C-750",
+    "power": 750,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      2200,
+      1392,
+      1539
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-750",
+    "min": 96000000
+  },
+  {
+    "series": "C",
+    "name": "C-1000",
+    "power": 1000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      2483,
+      1470,
+      1630
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-1000",
+    "min": 125000000
+  },
+  {
+    "series": "E",
+    "name": "E-1000",
+    "power": 1000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      2965,
+      1676,
+      1884
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e-new/e-1000",
+    "min": 189714286,
+    "variant": ".01"
+  },
+  {
+    "series": "C",
+    "name": "C-1250",
+    "power": 1250,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      2700,
+      1470,
+      1630
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-1250",
+    "min": 135000000
+  },
+  {
+    "series": "C",
+    "name": "C-1500",
+    "power": 1500,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      2860,
+      1620,
+      1780
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-1500",
+    "min": 165000000
+  },
+  {
+    "series": "E",
+    "name": "E-1500",
+    "power": 1500,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      3215,
+      1676,
+      1884
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e-new/e-1500",
+    "min": 201571429,
+    "variant": ".01"
+  },
+  {
+    "series": "C",
+    "name": "C-1750",
+    "power": 1750,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      2860,
+      1620,
+      1780
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-1750",
+    "min": 180000000
+  },
+  {
+    "series": "C",
+    "name": "C-2000",
+    "power": 2000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      3255,
+      1824,
+      1980
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-2000",
+    "min": 230000000
+  },
+  {
+    "series": "E",
+    "name": "E-2000",
+    "power": 2000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      3455,
+      1820,
+      2026
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e-new/e-2000",
+    "min": 260857143,
+    "variant": ".01"
+  },
+  {
+    "series": "C",
+    "name": "C-2500",
+    "power": 2500,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      3455,
+      1824,
+      1980
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-2500",
+    "min": 250000000
+  },
+  {
+    "series": "E",
+    "name": "E-2500",
+    "power": 2500,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      3755,
+      1820,
+      2026
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e-new/e-2500",
+    "min": 278642857,
+    "variant": ".01"
+  },
+  {
+    "series": "LONG",
+    "name": "E LONG-2500",
+    "power": 2500,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      4243,
+      2196,
+      2517
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e/e-2500",
+    "min": 526428571
+  },
+  {
+    "series": "LONG",
+    "name": "E LONG-2500",
+    "power": 2500,
+    "temp": 150,
+    "pressure": 1.0,
+    "size": [
+      4243,
+      2196,
+      2517
+    ],
+    "url": "/katalog/vodogrejnye-kotly/kotly-na-peregretoy-vode-premium-e/e-2500-na-peregretoy-vode",
+    "min": 581428571
+  },
+  {
+    "series": "C",
+    "name": "C-3000",
+    "power": 3000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      3505,
+      1974,
+      2130
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-3000",
+    "min": 295000000
+  },
+  {
+    "series": "C",
+    "name": "C-3000.01",
+    "power": 3000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      3820,
+      1800,
+      1950
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-3000-dlya-konteyner",
+    "container": true,
+    "min": 295000000
+  },
+  {
+    "series": "E",
+    "name": "E-3000",
+    "power": 3000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      4055,
+      1940,
+      2150
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e-new/e-3000",
+    "min": 367571429,
+    "variant": ".01"
+  },
+  {
+    "series": "C",
+    "name": "C-3500",
+    "power": 3500,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      3910,
+      1974,
+      2130
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-3500",
+    "min": 347500000
+  },
+  {
+    "series": "E",
+    "name": "E-3500",
+    "power": 3500,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      4405,
+      1940,
+      2150
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e-new/e-3500",
+    "min": 397214286,
+    "variant": ".01"
+  },
+  {
+    "series": "LONG",
+    "name": "E LONG-3500",
+    "power": 3500,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      4743,
+      2350,
+      2670
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e/e-3500",
+    "min": 683571429
+  },
+  {
+    "series": "LONG",
+    "name": "E LONG-3500",
+    "power": 3500,
+    "temp": 150,
+    "pressure": 1.0,
+    "size": [
+      4743,
+      2350,
+      2670
+    ],
+    "url": "/katalog/vodogrejnye-kotly/kotly-na-peregretoy-vode-premium-e/e-3500-na-peregretoy-vode",
+    "min": 781785714
+  },
+  {
+    "series": "C",
+    "name": "C-4000",
+    "power": 4000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      4405,
+      2074,
+      2230
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-4000",
+    "min": 392500000
+  },
+  {
+    "series": "E",
+    "name": "E-4000",
+    "power": 4000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      4557,
+      2180,
+      2390
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e-new/e-4000",
+    "min": 474285714,
+    "variant": ".01"
+  },
+  {
+    "series": "LONG",
+    "name": "E LONG-4000",
+    "power": 4000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      4938,
+      2350,
+      2670
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e/e-4000",
+    "min": 738571429
+  },
+  {
+    "series": "LONG",
+    "name": "E LONG-4000",
+    "power": 4000,
+    "temp": 150,
+    "pressure": 1.0,
+    "size": [
+      4938,
+      2350,
+      2670
+    ],
+    "url": "/katalog/vodogrejnye-kotly/kotly-na-peregretoy-vode-premium-e/e-4000-na-peregretoy-vode",
+    "min": 856428571
+  },
+  {
+    "series": "C",
+    "name": "C-5000",
+    "power": 5000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      4820,
+      2324,
+      2540
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-5000",
+    "min": 499000000
+  },
+  {
+    "series": "E",
+    "name": "E-5000",
+    "power": 5000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      4807,
+      2180,
+      2390
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e-new/e-5000",
+    "min": 515785714,
+    "variant": ".01"
+  },
+  {
+    "series": "LONG",
+    "name": "E LONG-5000",
+    "power": 5000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      5238,
+      2450,
+      2755
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e/e-5000",
+    "min": 797500000
+  },
+  {
+    "series": "LONG",
+    "name": "E LONG-5000",
+    "power": 5000,
+    "temp": 150,
+    "pressure": 1.0,
+    "size": [
+      5238,
+      2450,
+      2755
+    ],
+    "url": "/katalog/vodogrejnye-kotly/kotly-na-peregretoy-vode-premium-e/e-5000-na-peregretoy-vode",
+    "min": 924785714
+  },
+  {
+    "series": "C",
+    "name": "C-6000",
+    "power": 6000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      5300,
+      2324,
+      2540
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-c/c-6000",
+    "min": 549500000
+  },
+  {
+    "series": "LONG",
+    "name": "E LONG-6000",
+    "power": 6000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      5578,
+      2450,
+      2755
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e/e-6000",
+    "min": 840714286
+  },
+  {
+    "series": "LONG",
+    "name": "E LONG-6000",
+    "power": 6000,
+    "temp": 150,
+    "pressure": 1.0,
+    "size": [
+      5578,
+      2450,
+      2755
+    ],
+    "url": "/katalog/vodogrejnye-kotly/kotly-na-peregretoy-vode-premium-e/e-6000-na-peregretoy-vode",
+    "min": 982142857
+  },
+  {
+    "series": "LONG",
+    "name": "E LONG-7000",
+    "power": 7000,
+    "temp": 115,
+    "pressure": 0.6,
+    "size": [
+      5938,
+      2650,
+      2970
+    ],
+    "url": "/katalog/vodogrejnye-kotly/premium-e/e-7000",
+    "min": 1013571429
+  },
+  {
+    "series": "LONG",
+    "name": "E LONG-7000",
+    "power": 7000,
+    "temp": 150,
+    "pressure": 1.0,
+    "size": [
+      5938,
+      2650,
+      2970
+    ],
+    "url": "/katalog/vodogrejnye-kotly/kotly-na-peregretoy-vode-premium-e/e-7000-na-peregretoy-vode",
+    "min": 1162857143
+  }
+]
