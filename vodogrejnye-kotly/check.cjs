@@ -1,4 +1,4 @@
-// Проверка макета • 18.12.2026 • Codex / GPT-6. Используется установленный Playwright.
+// Проверка макета • 20.12.2026 • Codex / GPT-6. Используется установленный Playwright.
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {chromium}=require('playwright');
@@ -17,7 +17,7 @@ async function verify(browser,width){
   await page.evaluate(()=>document.fonts.ready);
   async function fit(where){
     const overflow=await page.evaluate(()=>{
-      const filters=['html','article','dialog[open]','dialog[open] .inside','dialog[open] #matrix','.model-table','td'];
+      const filters=['html','article','dialog[open]','dialog[open] .inside','dialog[open] #matrix','.cut-box','.cut-title','.viewbar','.cut-controls','.variants','.model-table','td'];
       return [...document.querySelectorAll(filters.join(','))].filter(e=>e.clientWidth>0&&e.scrollWidth-e.clientWidth>1)
         .map(e=>[e.id||e.tagName,e.scrollWidth,e.clientWidth]);
     });
@@ -37,6 +37,25 @@ async function verify(browser,width){
     if(m.series==='E')assert.equal(clean(results[i][1]),'от'+cost(m)+'₽Исполнение.01');
   }
   await page.locator('.compare').click();
+  assert.equal(await page.locator('.cut-open').count(),3);
+  assert.deepEqual(await page.locator('.cut-model img').evaluateAll(imgs=>imgs.map(m=>[m.naturalWidth,m.naturalHeight])),Array(3).fill([2200,1496]));
+  assert.deepEqual(await page.locator('.cut-open').evaluateAll(items=>items.map(b=>b.querySelectorAll('svg.gas text').length)),[2,3,3]);
+  await page.locator('#comparison .path-toggle').click();
+  assert.equal(await page.locator('.cut-c .gas').evaluate(el=>getComputedStyle(el).opacity),'1');
+  await page.locator('.cut-e button').click();
+  assert.equal(await page.locator('#detailTitle').innerText(),'PREMIUM E-2500');
+  await fit('detail');
+  await page.locator('[data-switch="2"]').click();
+  assert.equal(await page.locator('#detailTitle').innerText(),'PREMIUM E LONG-2500');
+  await page.locator('.zoom').click();
+  assert(await page.locator('.viewport').evaluate(v=>v.scrollWidth>v.clientWidth));
+  await page.locator('.zoom').click();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('#detailTitle').innerText(),'PREMIUM C-2500');
+  await page.locator('#detail .path-toggle').click();
+  await page.keyboard.press('Escape');
+  assert(await page.locator('#comparison').isVisible());
+  assert.equal(await page.locator('#comparison .path-toggle').getAttribute('aria-pressed'),'false');
   for(const p of [2500,3500,4000,5000]){
     await page.selectOption('#equal',String(p));
     await fit('compare '+p);
@@ -87,6 +106,23 @@ async function verify(browser,width){
       const res=await Promise.allSettled(group.map(w=>verify(browser,w)));
       for(const r of res)if(r.status==='rejected')errors.push(r.reason.message);
     }
+    // Проверяем декодирование встроенных роликов, остановку и настройки движения.
+    const demo=await browser.newPage({offline:true,viewport:{width:1366,height:840},reducedMotion:'reduce'});
+    demo.setDefaultTimeout(7500);
+    await demo.goto(url);await demo.locator('.compare').click();
+    const media=()=>demo.evaluate(()=>[...document.querySelectorAll('.cut-open video')].map(v=>v.paused));
+    assert.deepEqual(await media(),[true,true,true]);
+    await demo.locator('#comparison .motion-toggle').click();
+    await demo.waitForFunction(()=>[...document.querySelectorAll('.cut-open video')].every(v=>v.currentTime>0 && v.readyState>=2 && v.videoWidth>600 && v.muted && v.loop));
+    await demo.locator('.cut-c .cut-open').click();
+    await demo.waitForFunction(()=>document.querySelector('#panel video').currentTime>0);
+    assert.deepEqual(await media(),[true,true,true]);
+    await demo.locator('#detail .motion-toggle').click();
+    assert(await demo.locator('#panel video').evaluate(v=>v.paused));
+    await demo.locator('#detail .close').click();
+    await demo.locator('#comparison .close').click();
+    await demo.close();
+    console.log('OK: 3 встроенные анимации, пауза, крупный план, уменьшение движения.');
     assert.deepEqual(errors,[]);
   } finally {await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});

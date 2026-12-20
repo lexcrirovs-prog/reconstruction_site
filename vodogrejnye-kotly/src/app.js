@@ -1,4 +1,4 @@
-// Версия 2026.12.18.1 • Codex / GPT-6. Денежные суммы храним в копейках.
+// Версия 2026.12.20.1 • Codex / GPT-6. Денежные суммы храним в копейках.
 'use strict';
 const $ = id => document.getElementById(id);
 const models = JSON.parse($('data').textContent);
@@ -137,6 +137,7 @@ for(const btn of document.querySelectorAll('[data-dialog]'))btn.onclick=()=>{
     $('equal').value=common.includes(Number($('power').value))?$('power').value:String(common[0]);compare();
   }
   dialog.showModal();dialog.scrollTop=0;
+  if(dialog===comparison)enableMedia();
 };
 for(const d of document.querySelectorAll('dialog')){
   d.querySelector('.close').onclick=()=>d.close();
@@ -148,3 +149,107 @@ for(const d of document.querySelectorAll('dialog')){
 }
 readUrl();
 if(location.hash.startsWith('#models'))requestAnimationFrame(goToModels);
+
+// Срезы показаны для трёх реальных сборок на 2 500 кВт. Выбор мощности меняет таблицу.
+const comparison=$('comparison'), detailView=$('detail');
+const cuts=Array.from(document.querySelectorAll('.cut-open'));
+const stillMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let motionOn=!stillMotion.matches, pathsOn=false, detailIndex=0;
+const zoomBtn=document.querySelector('.zoom'), viewport=document.querySelector('.viewport');
+const newControls=document.querySelector('.cut-controls').cloneNode(true);
+document.querySelector('.viewbar').append(newControls);
+function enableMedia(){
+  const active=detailView.open?detailView:comparison.open?comparison:null;
+  for(const video of document.querySelectorAll('.cut-model video')){
+    if(motionOn && !document.hidden && active?.contains(video)){
+      video.muted=true;
+      video.onplaying=()=>video.classList.add('ready');
+      video.onerror=()=>video.classList.remove('ready');
+      const started=video.play();
+      if(started)started.catch(()=>video.classList.remove('ready'));
+    }else{
+      video.pause();
+    }
+  }
+  for(const btn of document.querySelectorAll('.motion-toggle')){
+    const label=motionOn?'Поставить анимацию на паузу':'Включить анимацию';
+    btn.setAttribute('aria-label',label);
+    btn.title=label;
+    btn.querySelector('use').setAttribute('href',motionOn?'#motion':'#continue');
+  }
+  document.body.classList.toggle('motion-off',!motionOn);
+}
+function displayPaths(){
+  document.body.classList.toggle('with-paths',pathsOn);
+  document.querySelectorAll('.path-toggle').forEach(b=>b.setAttribute('aria-pressed',String(pathsOn)));
+}
+function zoom(on){
+  zoomBtn.setAttribute('aria-pressed',String(on));
+  zoomBtn.querySelector('span').textContent=on?'Уменьшить':'Увеличить';
+  $('panel').classList.toggle('big',on);
+  viewport.scrollLeft=on?(viewport.scrollWidth-viewport.clientWidth)*.50:0;
+  viewport.scrollTop=on?(viewport.scrollHeight-viewport.clientHeight)*(detailIndex===2 ? .63 : .54):0;
+}
+function detailSelect(i){
+  if(!cuts[i])return;
+  detailIndex=i;
+  const btn=cuts[i];
+  $('detailTitle').textContent=btn.dataset.model;
+  $('detailText').textContent=btn.dataset.explain;
+  document.querySelectorAll('[data-switch]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  $('panel').querySelector('video')?.pause();
+  $('panel').replaceChildren(btn.querySelector('.cut-model').cloneNode(true));
+  $('panel').querySelector('video').classList.remove('ready');
+  zoom(false);
+  enableMedia();
+}
+cuts.forEach((btn,i)=>btn.addEventListener('click',()=>{
+  detailView.showModal();
+  detailSelect(i);
+  detailView.scrollTop=0;
+}));
+document.querySelectorAll('[data-switch]').forEach(btn=>btn.onclick=()=>detailSelect(Number(btn.dataset.switch)));
+zoomBtn.onclick=()=>zoom(!$('panel').classList.contains('big'));
+document.querySelectorAll('.path-toggle').forEach(btn=>btn.onclick=()=>{pathsOn=!pathsOn;displayPaths()});
+document.querySelectorAll('.motion-toggle').forEach(btn=>btn.onclick=()=>{motionOn=!motionOn;enableMedia()});
+detailView.addEventListener('keydown',e=>{
+  if($('panel').classList.contains('big')||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();
+    detailSelect((detailIndex+(e.key==='ArrowRight'?1:cuts.length-1))%cuts.length);
+    document.querySelector('[data-switch="'+detailIndex+'"]').focus({preventScroll:true});
+  }
+});
+detailView.addEventListener('close',()=>{
+  $('panel').querySelector('video')?.pause();
+  $('panel').replaceChildren();
+  enableMedia();
+});
+comparison.addEventListener('close',enableMedia);
+document.addEventListener('visibilitychange',enableMedia);
+stillMotion.addEventListener('change',()=>{motionOn=!stillMotion.matches;enableMedia()});
+displayPaths();
+enableMedia();
+
+// На телефоне увеличенную картинку можно прокручивать пальцем.
+let startPan=null;
+viewport.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0||!$('panel').classList.contains('big'))return;
+  startPan=[e.clientX+viewport.scrollLeft,e.clientY+viewport.scrollTop];
+  viewport.setPointerCapture(e.pointerId);
+  viewport.classList.add('panning');
+});
+viewport.addEventListener('pointermove',e=>{
+  if(!startPan)return;
+  viewport.scrollLeft=startPan[0]-e.clientX;
+  viewport.scrollTop=startPan[1]-e.clientY;
+});
+viewport.addEventListener('lostpointercapture',()=>{
+  startPan=null;
+  viewport.classList.remove('panning');
+});
+
+// Прямая ссылка позволяет открыть сравнение сразу при загрузке страницы.
+if(location.hash==='#compare'||document.body.dataset.start==='compare'){
+  document.querySelector('.compare').click();
+}

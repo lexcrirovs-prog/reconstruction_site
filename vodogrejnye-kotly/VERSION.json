@@ -1,7 +1,9 @@
 {
   "name": "Водогрейные котлы PREMIUM",
-  "version": "2026.12.18.1",
-  "date": "2026-12-18",
+  "version": "2026.12.20.1",
+  "date": "2026-12-20",
+  "priceDate": "2026-12-18",
+  "cutaways": 3,
   "author": "OpenAI Codex / GPT-6",
   "stage": "prototype",
   "publishedToWebsite": false,
