@@ -6,6 +6,13 @@
   "cutaways": 3,
   "author": "OpenAI Codex / GPT-6",
   "stage": "prototype",
-  "publishedToWebsite": false,
-  "products": 35
+  "publishedToWebsite": true,
+  "products": 35,
+  "preview": {
+    "url": "https://prgz.ru/testpr/",
+    "comparisonUrl": "https://prgz.ru/testpr/#compare",
+    "publishedAt": "2026-12-21T11:07:14Z",
+    "sha256": "48d4ded0c76078faa0124d11f06f60f4733319be801e1677e175e0f185bd8ffd"
+  },
+  "publishedToMainCatalog": false
 }
