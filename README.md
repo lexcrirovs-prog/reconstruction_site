@@ -13,9 +13,9 @@
 
 [Макет каталога PREMIUM C, E и E LONG](vodogrejnye-kotly/README.md) · [Задание](vodogrejnye-kotly/output/pdf/catalog-brief.pdf) · [Цены для сайта](vodogrejnye-kotly/prices.csv)
 
-[Открыть каталог](https://prgz.ru/testpr/) · [Сразу к сравнению с пламенем](https://prgz.ru/testpr/#compare) · Тестовая публикация 21.12.2026
+[Открыть каталог](https://prgz.ru/testpr/) · [Подбор с фотографиями](https://prgz.ru/testpr/#models?power=2500) · [Сравнение с пламенем](https://prgz.ru/testpr/#compare)
 
-Версия 2026.12.20.1 от 20.12.2026 · Codex / GPT-6. [Три котла в разрезе](vodogrejnye-kotly/preview/sections.png) с анимацией пламени и схемами движения газов. Цены от 18.12.2026. Изменения на действующем сайте требуют отдельного согласования.
+Версия 2026.12.23.1 от 23.12.2026 · Codex / GPT-6. На тестовой странице доступны 46 заводских фотографий в 17 галереях. Для C и E показаны .01 и .02, для E LONG на 115 и 150 °C только .01. Цены от 18.12.2026. Основной каталог kotelpremium.ru без изменений.
 
 ## Структура
 
