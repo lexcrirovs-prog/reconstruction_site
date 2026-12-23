@@ -25,7 +25,7 @@ async function verify(browser,width){
   }
   await fit('first screen');
   assert.equal(await page.locator('.pair.three article').count(),2);
-  assert(await page.evaluate(()=>[...document.images].every(i=>i.id==='largePhoto' ? !i.hasAttribute('src') : i.complete&&i.naturalWidth>0)));
+  assert(await page.evaluate(()=>[...document.images].every(i=>i.id==='largePhoto'||i.hasAttribute('data-src') ? !i.hasAttribute('src') : i.complete&&i.naturalWidth>0)));
   await page.locator('.more').click();
   const links=page.locator('#results a.name');
   assert.equal(await links.count(),35);
@@ -80,6 +80,7 @@ async function verify(browser,width){
   }
   await page.locator('.compare').click();
   assert.equal(await page.locator('.cut-open').count(),3);
+  await page.waitForFunction(()=>[...document.querySelectorAll('.cut-model img')].every(img=>img.naturalWidth>0));
   assert.deepEqual(await page.locator('.cut-model img').evaluateAll(imgs=>imgs.map(m=>[m.naturalWidth,m.naturalHeight])),Array(3).fill([2200,1496]));
   assert.deepEqual(await page.locator('.cut-open').evaluateAll(items=>items.map(b=>b.querySelectorAll('svg.gas text').length)),[2,3,3]);
   await page.locator('#comparison .path-toggle').click();

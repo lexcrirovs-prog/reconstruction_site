@@ -1,4 +1,4 @@
-// Версия 2026.12.23.1 • Codex / GPT-6. Денежные суммы храним в копейках.
+// Версия 2026.12.23.2 • Codex / GPT-6. Денежные суммы храним в копейках.
 'use strict';
 const $ = id => document.getElementById(id);
 const models = JSON.parse($('data').textContent);
@@ -30,12 +30,26 @@ const seriesName = m => m.series==='LONG' ? 'E LONG' : m.series;
 function photoLabel(m) {
   return photoMap[m.name].seriesPhoto ? 'Фото серии PREMIUM '+seriesName(m) : 'Фото PREMIUM '+m.name;
 }
+// Предзагружаем лишь ближайшие к экрану миниатюры. Полные снимки открывает галерея.
+function loadPreview(img){
+  img.src=img.dataset.preview;
+  img.removeAttribute('data-preview');
+}
+const previews = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting || !target.isConnected || !target.hasAttribute('data-preview'))continue;
+    previews.unobserve(target);
+    loadPreview(target);
+  }
+},{rootMargin:'240px 0px'}) : null;
 function row(m){
   const i=models.indexOf(m), images=albumFor(m);
+  const preview=photos[images[0]].preview;
+  const source=preview.startsWith('data:') ? 'src' : 'data-preview';
   const type=m.series==='C'?'two':'three';
   return '<tr class="series-'+m.series+'"><td><div class="model-info">'+
     '<button class="photo-open" data-photo="'+i+'" aria-haspopup="dialog" aria-label="Открыть фото. '+detail(m)+'" title="'+photoLabel(m)+'">'+
-    '<img src="'+photos[images[0]].preview+'" width="80" height="60" alt=""><svg aria-hidden="true"><use href="#expand"/></svg></button>'+
+    '<img '+source+'="'+preview+'" decoding="async" width="80" height="60" alt=""><svg aria-hidden="true"><use href="#expand"/></svg></button>'+
     '<a class="name" href="'+productPage(m)+'" translate="no"><span>PREMIUM '+m.name+'</span><small><svg aria-hidden="true"><use href="#'+type+'"/></svg>'+optionText(m)+'</small></a></div></td>'+
     '<td class="mode">'+m.temp+'&nbsp;°C &nbsp;/&nbsp; '+number.format(m.pressure)+'&nbsp;МПа</td>'+
     '<td class="dimension">'+m.size.join(' × ')+' мм</td>'+
@@ -57,11 +71,16 @@ function update(){
     if($('series').value===a.dataset.ser) a.setAttribute('aria-current','true');
     else a.removeAttribute('aria-current');
   }
+  previews?.disconnect();
   $('results').innerHTML=count ? '<table class="model-table" aria-label="Модели водогрейных котлов"><thead><tr>'+
     '<th scope="col">Фото и модель</th><th scope="col">Температура / давление</th><th class="dimension" scope="col">Длина × ширина × высота</th><th scope="col">Цена с НДС</th><th scope="col" aria-label="Запрос"></th>'+
     '</tr></thead><tbody>'+found.slice(0,expanded?count:8).map(row).join('')+'</tbody></table>' :
     '<div class="empty"><p>'+($('temp').value==='150'?'Перегретая вода до 150 °C доступна у E LONG.':'Попробуйте другую мощность или выберите все серии.')+'</p>'+
     '<button class="text" id="moreOptions">'+($('temp').value==='150'?'Показать все E LONG на 150 °C':'Показать все модели')+'</button></div>';
+  for(const img of $('results').querySelectorAll('img[data-preview]')){
+    if(previews)previews.observe(img);
+    else {img.loading='lazy';loadPreview(img);}
+  }
 }
 function apply(state={}){
   for(const key of form){
@@ -93,7 +112,6 @@ window.addEventListener('popstate',()=>{
 });
 for(const f of form) $(f).addEventListener('change',()=>{ expanded=false;update();save(); });
 for(const a of document.querySelectorAll('[data-ser]')){
-  a.href='#models?series='+a.dataset.ser;
   a.addEventListener('click',ev=>{
     if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
     ev.preventDefault();
@@ -185,8 +203,21 @@ const newControls=document.querySelector('.cut-controls').cloneNode(true);
 document.querySelector('.viewbar').append(newControls);
 function enableMedia(){
   const active=detailView.open?detailView:comparison.open?comparison:null;
+  // Даже preload="none" не экономит трафик, когда ролик встроен в HTML.
+  // Сначала показываем корпус. Только после загрузки его разреза запускаем огонь.
+  for(const img of active?.querySelectorAll('.cut-model img') || []){
+    if(!img.complete || img.dataset.src)img.onload=enableMedia;
+    if(img.dataset.src){
+      img.src=img.dataset.src;
+      img.removeAttribute('data-src');
+    }
+  }
   for(const video of document.querySelectorAll('.cut-model video')){
-    if(motionOn && !document.hidden && active?.contains(video)){
+    if(motionOn && !document.hidden && active?.contains(video) && video.parentElement.querySelector('img').naturalWidth){
+      if(video.dataset.src){
+        video.src=video.dataset.src;
+        video.removeAttribute('data-src');
+      }
       video.muted=true;
       video.onplaying=()=>video.classList.add('ready');
       video.onerror=()=>video.classList.remove('ready');

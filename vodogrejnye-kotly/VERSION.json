@@ -1,6 +1,6 @@
 {
   "name": "Водогрейные котлы PREMIUM",
-  "version": "2026.12.23.1",
+  "version": "2026.12.23.2",
   "date": "2026-12-23",
   "priceDate": "2026-12-18",
   "cutaways": 3,
@@ -11,12 +11,13 @@
   "preview": {
     "url": "https://prgz.ru/testpr/",
     "comparisonUrl": "https://prgz.ru/testpr/#compare",
-    "publishedAt": "2026-12-23T15:23:05.796904Z",
-    "sha256": "3fd956c7985ef4c984216a5f7bbdf38986c49a4140fdb32a619ef2048384c640",
-    "selectionUrl": "https://prgz.ru/testpr/#models?power=2500"
+    "publishedAt": "2026-12-23T15:43:32.379829Z",
+    "sha256": "a16d41808499bb080303048e7b27c6b7c399b04704d9520074deb5eab5dac4ff",
+    "selectionUrl": "https://prgz.ru/testpr/#models?power=2500",
+    "seriesUrl": "https://prgz.ru/testpr/#models?series=C"
   },
   "publishedToMainCatalog": false,
   "photos": 46,
   "galleries": 17,
-  "standaloneSha256": "5e527723562641c7ee489048f34c2d8edad9c1cbbaa467d469568480c81446cb"
+  "standaloneSha256": "c2efed5df94cdaedeffb12b341e4e0cb1d8b14c568016ac8f0a2f9182567d199"
 }

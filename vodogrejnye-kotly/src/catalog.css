@@ -400,6 +400,7 @@ dialog::backdrop{background:rgb(10 27 52/.40)}
 #results .price small{margin-top:3px;line-height:1.35}
 #results .line-quote{background:white}
 .photo-open{-webkit-tap-highlight-color:transparent;height:60px;width:80px;flex-shrink:0;display:block;position:relative;border-radius:9px;overflow:hidden;background:#e2e7ed}
+.photo-open img[data-preview]{visibility:hidden}
 .photo-open img,#photoStrip img{display:block;width:100%;height:100%;object-fit:cover}
 .photo-open svg{position:absolute;right:4px;bottom:4px;padding:3px;stroke-width:2.35;width:20px;height:20px;color:white;background:#061428b3;border-radius:5px}
 @media(min-width:880px){
