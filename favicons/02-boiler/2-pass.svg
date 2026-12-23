@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Котёл в разрезе · Два хода дымовых газов</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .kp22c0 { stop-color: #8693A2 }
+      .kp22c1 { stop-color: #637183 }
+    }
+    @media (max-width: 20px) {
+      .kp22-full { display: none }
+      .kp22-small { display: inline }
+    }
+  </style>
+  <defs>
+    <linearGradient id="kp22-enamel" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="50" y2="63"><stop offset="0" stop-color="#667383" class="kp22c0"/><stop offset="1" stop-color="#343E49" class="kp22c1"/></linearGradient>
+  </defs>
+  <g class="kp22-full">
+    <path d="M12 10H52A12 12 0 0 1 64 22V45A12 12 0 0 1 52 57H12A12 12 0 0 1 0 45V22A12 12 0 0 1 12 10Z M9 12V3H21V12Z M43 12V3H55V12Z M10 56H22L20 62H10Z M42 56H54V62H44Z" fill="url(#kp22-enamel)"/>
+    <path d="M6 23 19 14V19H43A15 15 0 1 1 43 49H23Q26 45 24 41H43A7 7 0 1 0 43 27H19V32Z" fill="#fff"/>
+    <path d="M8.5 30C3.8 28.6 .3 24.7 .3 19.7C.3 12.2 9.2 9.1 8.1 0C15.1 3.6 18 9.3 16.6 15.2C18.7 14.2 20.3 12.1 20.8 9.4C27.2 18.3 23.9 27.2 15.5 30C20.3 23.7 13.2 20.3 12.4 16.3C11.6 21.2 4.4 23.8 8.5 30Z" fill="#fff" transform="translate(6 33.6) scale(0.5833)"/>
+  </g>
+  <g class="kp22-small" display="none">
+    <path d="M8 8H56Q64 8 64 18V48Q64 56 56 56H8Q0 56 0 48V18Q0 8 8 8Z M8 9V0H20V9Z M44 9V0H56V9Z M8 55H20V64H8Z M44 55H56V64H44Z" fill="url(#kp22-enamel)"/>
+    <path d="M4 20 20 9V16H40A16 16 0 1 1 40 48H24V40H40A8 8 0 1 0 40 24H20V31Z" fill="#fff"/>
+    <path d="M12 32Q28 47 16 50L12 44 10 50Q0 46 12 32Z" fill="#fff"/>
+  </g>
+</svg>

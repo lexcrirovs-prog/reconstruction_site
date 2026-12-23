@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Сгиб · Два хода дымовых газов</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .kp32c0 { stop-color: #ADB9C8 }
+      .kp32c1 { stop-color: #828C9A }
+      .kp32c2 { stop-color: #E0E6EC }
+      .kp32c3 { stop-color: #D4DFEA }
+      .kp32c4 { fill: #AFB9C6 }
+      .kp32c5 { fill: #ADB9C8 }
+    }
+    @media (max-width: 20px) {
+      .kp32-full { display: none }
+      .kp32-small { display: inline }
+    }
+  </style>
+  <defs>
+    <linearGradient id="kp32-fold" gradientUnits="userSpaceOnUse" x1="38" y1="39" x2="50" y2="51"><stop offset="0" stop-color="#667383" class="kp32c0"/><stop offset="1" stop-color="#343E49" class="kp32c1"/></linearGradient>
+    <linearGradient id="kp32-turn" gradientUnits="userSpaceOnUse" x1="50" y1="10" x2="40" y2="53"><stop offset="0" stop-color="#8693A2" class="kp32c2"/><stop offset="1" stop-color="#A0ACB8" class="kp32c3"/></linearGradient>
+  </defs>
+  <g class="kp32-full">
+    <path d="M29 42H64L48 58H22Z" fill="url(#kp32-fold)"/>
+    <path d="M47.65 10 48 10 64 26V42L56 50 31.8 25.8Z" fill="url(#kp32-turn)"/>
+    <path d="M0 18 19 1V10H48L32 26H19V35Z" fill="#424B58" class="kp32c4"/>
+    <path d="M8.5 30C3.8 28.6 .3 24.7 .3 19.7C.3 12.2 9.2 9.1 8.1 0C15.1 3.6 18 9.3 16.6 15.2C18.7 14.2 20.3 12.1 20.8 9.4C27.2 18.3 23.9 27.2 15.5 30C20.3 23.7 13.2 20.3 12.4 16.3C11.6 21.2 4.4 23.8 8.5 30Z" fill="#667383" class="kp32c5" transform="translate(0 33) scale(0.8750)"/>
+  </g>
+  <g class="kp32-small" display="none">
+    <path d="M28 44H64L48 60H22Z" fill="url(#kp32-fold)"/>
+    <path d="M48 8 64 24V44L56 52 32 24Z" fill="url(#kp32-turn)"/>
+    <path d="M0 16 20 0V8H48L32 24H20V32Z" fill="#424B58" class="kp32c4"/>
+    <path d="M8 30C-8 23 8 12 7 0Q17 5 17 15L21 10Q30 23 16 30Q19 24 12 17Q6 24 8 30Z" fill="#667383" class="kp32c5" transform="translate(0 32) scale(0.9167)"/>
+  </g>
+</svg>
