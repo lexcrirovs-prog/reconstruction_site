@@ -39,6 +39,8 @@ async function verify(browser,width){
     assert.equal(clean(results[i][1]),prefix+cost(m)+'₽'+edition);
   }
   assert.equal(await page.locator('.photo-open').count(),35);
+  const signs=await page.locator('tr .name small use').evaluateAll(icons=>icons.map(i=>i.getAttribute('href')));
+  assert.deepEqual(signs,data.map(m=>m.series==='C'?'#two':'#three'));
   await page.waitForFunction(()=>[...document.querySelectorAll('.photo-open img')].every(img=>img.naturalWidth>80));
   const thumb=page.locator('.series-E .photo-open').first();
   await thumb.scrollIntoViewIfNeeded();
@@ -61,6 +63,7 @@ async function verify(browser,width){
     for(const [i,m] of data.entries()){
       await page.locator('.photo-open').nth(i).click();
       await page.waitForFunction(()=>document.querySelector('#largePhoto').naturalWidth>450);
+      assert.equal(await page.locator('#photoCaption use').getAttribute('href'),m.series==='C'?'#two':'#three');
       await fit('photo '+m.name);
       await page.locator('#photos .close').click();
       await page.locator('.line-quote').nth(i).click();

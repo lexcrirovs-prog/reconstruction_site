@@ -1,4 +1,4 @@
-// 23.12.2026 · Codex / GPT-6 · 2026.12.23.2
+// 23.12.2026 · Codex / GPT-6 · 2026.12.23.3
 // После node build.mjs --site. Сеть заменена файлами сборки. Формы не отправляем.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -32,6 +32,9 @@ async function test(browser,width){
   const matching = re=>[...seen].filter(f=>re.test(f));
   const tap = sel=>mobile?page.locator(sel).first().tap():page.locator(sel).first().click();
   await page.goto(origin,{waitUntil:'domcontentloaded'});
+  const marks=selector=>page.locator(selector+' .pass-icon use').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
+  const neutral=await page.locator('#tabIcon').getAttribute('href');
+  assert.deepEqual(await marks('.pair h2'),['#two','#three']);
   try{
     await tap('[data-ser="C"]');
     assert.equal(await page.inputValue('#series'),'C');
@@ -56,15 +59,30 @@ async function test(browser,width){
     await tap('[data-ser="'+series+'"]');
     assert.equal(await page.inputValue('#series'),series);
     assert.equal(await page.locator('tr.series-'+series).count(),8);
+    const kind=series==='C'?'two':'three';
+    assert.deepEqual(await marks('#results'),Array(8).fill('#'+kind));
+    const tab=page.locator('#tabIcon');
+    assert.equal(await tab.getAttribute('href'),await tab.getAttribute('data-'+kind));
+    assert.notEqual(await tab.getAttribute('href'),neutral);
   }
   assert.deepEqual(matching(/^(photos\/|media\/(?:fire|section)-)/),[]);
   await tap('.photo-open');
   await page.waitForFunction(()=>document.querySelector('#largePhoto').naturalWidth>400);
   assert.equal(matching(/^photos\//).length,1);
+  assert.deepEqual(await marks('#photoCaption'),['#two']);
   await tap('#photos .close');
+  await tap('.reset');
+  assert.equal(await page.locator('#tabIcon').getAttribute('href'),neutral);
   await tap('.compare');
   await page.waitForFunction(()=>[...document.querySelectorAll('.cut-model img')].every(i=>i.naturalWidth===2200));
   assert.equal(matching(/^media\/section-/).length,3);
+  assert.deepEqual(await marks('.cut-label'),['#two','#three','#three']);
+  assert.deepEqual(await marks('#matrix'),['#two','#three','#three']);
+  await tap('.cut-c .cut-open');
+  for(const [i,type] of ['#two','#three','#three','#two'].entries()){
+    await tap('[data-switch="'+(i%3)+'"]');
+    assert.deepEqual(await marks('#detail .path-toggle'),[type]);
+  }
   assert.equal(matching(/\.mp4$/).length,0);
   await page.close();
   console.log('OK',width,'px. Серия C до загрузки медиа, прокрутка, галерея и сравнение без анимации.');

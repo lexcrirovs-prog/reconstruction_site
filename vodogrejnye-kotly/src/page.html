@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" id="tabIcon" type="image/svg+xml" href="{{BRAND}}" data-two="{{TABTWO}}" data-three="{{TABTHREE}}">
   <title>Водогрейные котлы PREMIUM | Премиум Газ</title>
-  <!-- Макет 2026.12.23.2 • 23.12.2026 • Codex / GPT-6. Без отправки заявок. -->
+  <!-- Макет 2026.12.23.3 • 23.12.2026 • Codex / GPT-6. Без отправки заявок. -->
   <style>{{STYLE}}</style>
 </head>
 <body>
@@ -23,8 +24,8 @@
   <symbol id="continue" viewBox="0 0 24 24"><path d="M7.5 4 20 12 7.5 20Z" fill="currentColor"/></symbol>
   <symbol id="compare" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15V7m5 12v-6" stroke-width="2.2"/></symbol>
   <symbol id="catalog" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
-  <symbol id="two" viewBox="0 0 36 28"><path d="M2 7h24a7 7 0 1 1 0 14H3m5-5-5 5 5 5"/></symbol>
-  <symbol id="three" viewBox="0 0 36 28"><path d="M2 4h26a5 5 0 0 1 0 10H8a5 5 0 0 0 0 10h25m-4-4 4 4-4 4"/></symbol>
+  {{TWO}}
+  {{THREE}}
 </svg>
 <a class="skip" href="#models">К подбору моделей</a>
 <header><div class="wrap top">
@@ -49,7 +50,7 @@
   </div>
   <div class="family">
     <section class="pair two">
-      <h2><svg aria-hidden="true"><use href="#two"/></svg>Двухходовые</h2>
+      <h2><svg class="pass-icon" aria-hidden="true"><use href="#two"/></svg>Двухходовые</h2>
       <article>
         <h3><a data-ser="C" href="#models?series=C" translate="no">PREMIUM C<span class="circle"><svg aria-hidden="true"><use href="#go"/></svg></span></a></h3>
         <p class="range">250–6&nbsp;000&nbsp;кВт</p>
@@ -58,7 +59,7 @@
       </article>
     </section>
     <section class="pair three">
-      <h2><svg aria-hidden="true"><use href="#three"/></svg>Трёхходовые</h2>
+      <h2><svg class="pass-icon" aria-hidden="true"><use href="#three"/></svg>Трёхходовые</h2>
       <article>
         <h3><a data-ser="E" href="#models?series=E" translate="no">PREMIUM E<span class="circle"><svg aria-hidden="true"><use href="#go"/></svg></span></a></h3>
         <p class="range">1&nbsp;000–5&nbsp;000&nbsp;кВт</p>
@@ -142,7 +143,7 @@
     <h2 id="photoTitle" translate="no"></h2>
     <button class="icon close" aria-label="Закрыть фотографии" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
   </div>
-  <p id="photoCaption"></p>
+  <p id="photoCaption"><svg class="pass-icon" aria-hidden="true"><use/></svg><span></span></p>
   <div class="photo-window" id="photoWindow" tabindex="0" aria-label="Фотография котла. Листайте влево и вправо">
     <img id="largePhoto" alt="" draggable="false">
   </div>

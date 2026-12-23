@@ -1,4 +1,4 @@
-// Версия 2026.12.23.2 • Codex / GPT-6. Денежные суммы храним в копейках.
+// Версия 2026.12.23.3 • Codex / GPT-6. Денежные суммы храним в копейках.
 'use strict';
 const $ = id => document.getElementById(id);
 const models = JSON.parse($('data').textContent);
@@ -18,8 +18,17 @@ for (const p of allPowers) $('power').add(new Option(pretty(p)+' кВт',p));
 for (const p of common) $('equal').add(new Option(pretty(p)+' кВт',p));
 $('chosen').add(new Option('Нужен подбор котла',''));
 for(const [i,m] of models.entries()) $('chosen').add(new Option(detail(m),i));
+// Одно соответствие для названия, строки списка, сравнения и значка вкладки.
+const passType = m => m.series==='C'?'two':'three';
+const passMark = m => '<svg class="pass-icon" aria-hidden="true"><use href="#'+passType(m)+'"/></svg>';
+const tabIcon=$('tabIcon'), brandIcon=tabIcon.href;
+function showTabIcon(type){
+  const url=tabIcon.dataset[type] || brandIcon;
+  if(tabIcon.href!==url)tabIcon.href=url;
+}
+const passLabel = m => passType(m)==='two' ? 'Двухходовый' : 'Трёхходовый';
 function optionText(m) {
-  const type = m.series==='C' ? 'Двухходовый' : 'Трёхходовый';
+  const type = passLabel(m);
   if (m.container) return type+' · Для контейнера';
   return type + (m.temp===150 ? ' · Перегретая вода' : '');
 }
@@ -46,11 +55,10 @@ function row(m){
   const i=models.indexOf(m), images=albumFor(m);
   const preview=photos[images[0]].preview;
   const source=preview.startsWith('data:') ? 'src' : 'data-preview';
-  const type=m.series==='C'?'two':'three';
   return '<tr class="series-'+m.series+'"><td><div class="model-info">'+
     '<button class="photo-open" data-photo="'+i+'" aria-haspopup="dialog" aria-label="Открыть фото. '+detail(m)+'" title="'+photoLabel(m)+'">'+
     '<img '+source+'="'+preview+'" decoding="async" width="80" height="60" alt=""><svg aria-hidden="true"><use href="#expand"/></svg></button>'+
-    '<a class="name" href="'+productPage(m)+'" translate="no"><span>PREMIUM '+m.name+'</span><small><svg aria-hidden="true"><use href="#'+type+'"/></svg>'+optionText(m)+'</small></a></div></td>'+
+    '<a class="name" href="'+productPage(m)+'" translate="no"><span>PREMIUM '+m.name+'</span><small>'+passMark(m)+optionText(m)+'</small></a></div></td>'+
     '<td class="mode">'+m.temp+'&nbsp;°C &nbsp;/&nbsp; '+number.format(m.pressure)+'&nbsp;МПа</td>'+
     '<td class="dimension">'+m.size.join(' × ')+' мм</td>'+
     '<td class="price">'+price(m)+'<small>'+variants(m)+'</small></td>'+
@@ -59,6 +67,8 @@ function row(m){
 const choose = () => models.filter(m=>form.every(f=>!$(f).value || String(m[f])===$(f).value));
 function update(){
   const found=choose(), count=found.length;
+  const kind=count && found.every(m=>passType(m)===passType(found[0])) ? passType(found[0]) : '';
+  showTabIcon(kind);
   const plural=new Intl.PluralRules('ru').select(count);
   $('status').textContent=count ? count+' '+({one:'модель',few:'модели',many:'моделей'})[plural] : 'Моделей по этим условиям нет';
   document.querySelector('.reset').hidden=!form.some(f=>$(f).value);
@@ -134,7 +144,7 @@ $('results').addEventListener('click',ev=>{
 });
 function compare(){
   const list=models.filter(m=>m.power===Number($('equal').value) && m.temp===115 && !m.container);
-  const fields=[['Ходов',m=>m.series==='C'?2:3],['Исполнения',m=>m.series==='LONG'?'только .01':'.01 и .02'],['Длина, мм',m=>pretty(m.size[0])],['Ширина, мм',m=>pretty(m.size[1])],['Высота, мм',m=>pretty(m.size[2])],['Цена, ₽',m=>amount(m.min).replace(/.₽$/,'').replace(/,(\d{2})$/,'<span class="cents">,$1</span>')]];
+  const fields=[['Ходов',m=>'<span class="pass-count">'+passMark(m)+(passType(m)==='two'?2:3)+'</span>'],['Исполнения',m=>m.series==='LONG'?'только .01':'.01 и .02'],['Длина, мм',m=>pretty(m.size[0])],['Ширина, мм',m=>pretty(m.size[1])],['Высота, мм',m=>pretty(m.size[2])],['Цена, ₽',m=>amount(m.min).replace(/.₽$/,'').replace(/,(\d{2})$/,'<span class="cents">,$1</span>')]];
   $('matrix').innerHTML='<table aria-label="Котлы одинаковой мощности"><thead><tr><th scope="col">Серия</th>'+
     list.map(m=>'<th scope="col" translate="no">'+(m.series==='LONG'?'E LONG':m.series)+'</th>').join('')+
     '</tr></thead><tbody>'+fields.map(([name,fn])=>'<tr><th scope="row">'+name+'</th>'+list.map(m=>'<td>'+fn(m)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
@@ -252,6 +262,8 @@ function detailSelect(i){
   const btn=cuts[i];
   $('detailTitle').textContent=btn.dataset.model;
   $('detailText').textContent=btn.dataset.explain;
+  const mark=btn.closest('.cut-box').querySelector('.cut-label use').getAttribute('href');
+  detailView.querySelector('.path-toggle use').setAttribute('href',mark);
   document.querySelectorAll('[data-switch]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
   $('panel').querySelector('video')?.pause();
   $('panel').replaceChildren(btn.querySelector('.cut-model').cloneNode(true));
@@ -343,8 +355,9 @@ function showPhoto(index){
 function openPhotos(m,thumb){
   activeAlbum=albumFor(m);
   $('photoTitle').textContent=photoLabel(m);
-  $('photoCaption').textContent=photoMap[m.name].seriesPhoto ?
-    'Внешний вид зависит от мощности. Выбрано '+m.name+' · '+m.temp+'\u00a0°C.' :
+  $('photoCaption').querySelector('use').setAttribute('href','#'+passType(m));
+  $('photoCaption').querySelector('span').textContent=photoMap[m.name].seriesPhoto ?
+    passLabel(m)+' · '+m.name+' · '+m.temp+'\u00a0°C\nВнешний вид зависит от мощности.' :
     optionText(m)+' · '+pretty(m.power)+' кВт';
   $('photoStrip').replaceChildren(...activeAlbum.map((key,i)=>{
     const b=document.createElement('button'),img=new Image();

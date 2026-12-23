@@ -1,4 +1,4 @@
-// 23.12.2026 • Codex / GPT-6 • 2026.12.23.2
+// 23.12.2026 • Codex / GPT-6 • 2026.12.23.3
 // Без параметров — один автономный HTML. С --site — лёгкий каталог с отложенной загрузкой медиа.
 import fs from 'node:fs/promises';
 const local = file => new URL(file, import.meta.url);
@@ -11,6 +11,18 @@ async function asset(file,type,target='media/'+file){
   await fs.copyFile(local('assets/'+file),local('site/'+target));
   return target;
 }
+// Знаки «Пламя» из набора PREMIUM № 01. У двух SVG один id градиента.
+// Пространства имён разделены, чтобы серый и синий цвета сохранялись в одной странице.
+async function passSymbol(n,id){
+  const source=await read('assets/pass-icons/art/'+n+'-pass.svg');
+  const body=source.slice(source.indexOf('<defs>'),source.indexOf('</svg>'))
+    .replaceAll('id="','id="'+id+'-').replaceAll('url(#','url(#'+id+'-');
+  return '<symbol id="'+id+'" viewBox="0 0 64 64" stroke="none">'+body+'</symbol>';
+}
+const [TWO,THREE,BRAND,TABTWO,TABTHREE]=await Promise.all([
+  passSymbol(2,'two'),passSymbol(3,'three'),
+  ...['brand','2-pass','3-pass'].map(name=>inline('pass-icons/'+name+'.svg','image/svg+xml'))
+]);
 const [template, style, script, data, licence, logo, c, e, l, ru, en, flow, ...media] = await Promise.all([
   ...['src/page.html','src/catalog.css','src/app.js','src/models.json','assets/OFL.txt'].map(read),
   inline('logo.svg','image/svg+xml'), ...['c','e','l'].map(name=>asset(name+'.webp','image/webp')),
@@ -44,7 +56,7 @@ const photos = Object.fromEntries(await Promise.all(keys.map(async key=>{
   return [key,{preview,src:await asset(file,'image/webp',file)}];
 })));
 const galleryData = JSON.stringify({photoMap,albums,photos}).replaceAll('<','\\u003c');
-const vars = {...responsive, PHOTOS:galleryData, STYLE:style, JS:script, FLOW:flow, DATA:JSON.stringify(models).replaceAll('<','\\u003c'),
+const vars = {TWO,THREE,BRAND,TABTWO,TABTHREE,...responsive, PHOTOS:galleryData, STYLE:style, JS:script, FLOW:flow, DATA:JSON.stringify(models).replaceAll('<','\\u003c'),
   FONT_LICENSE:licence.split(/\r?\n/).filter(s=>!/^[-]+$/.test(s)).join('\n').replaceAll('--','- -'),
   CUTC:media[0],FIREC:media[1],CUTE:media[2],FIREE:media[3],CUTL:media[4],FIREL:media[5],LOGO:logo,C:c,E:e,L:l,RU:ru,EN:en};
 const expand = source => source.replace(/\{\{([A-Z_]+)\}\}/g,(_,name)=>{
