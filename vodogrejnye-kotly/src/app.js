@@ -1,7 +1,8 @@
-// Версия 2026.12.20.1 • Codex / GPT-6. Денежные суммы храним в копейках.
+// Версия 2026.12.23.1 • Codex / GPT-6. Денежные суммы храним в копейках.
 'use strict';
 const $ = id => document.getElementById(id);
 const models = JSON.parse($('data').textContent);
+const {photoMap,albums,photos} = JSON.parse($('photoData').textContent);
 const number = new Intl.NumberFormat('ru-RU');
 const currency = new Intl.NumberFormat('ru-RU', { minimumFractionDigits:2, maximumFractionDigits:2 });
 const pretty = n => number.format(n).replace(/^(\d)(\d{3})$/, '$1\u00a0$2');
@@ -18,17 +19,27 @@ for (const p of common) $('equal').add(new Option(pretty(p)+' кВт',p));
 $('chosen').add(new Option('Нужен подбор котла',''));
 for(const [i,m] of models.entries()) $('chosen').add(new Option(detail(m),i));
 function optionText(m) {
-  if (m.container) return 'Для контейнера';
-  if (m.series==='C') return 'Двухходовый';
-  if (m.temp===150) return 'Перегретая вода';
-  return 'Трёхходовый';
+  const type = m.series==='C' ? 'Двухходовый' : 'Трёхходовый';
+  if (m.container) return type+' · Для контейнера';
+  return type + (m.temp===150 ? ' · Перегретая вода' : '');
+}
+// Исполнения и основание цены — разные данные. У E цену «от» берём только из .01.
+const variants = m => m.series==='LONG' ? 'Только исполнение\u00a0.01' : 'Возможны исполнения .01\u00a0и\u00a0.02';
+const albumFor = m => albums[photoMap[m.name].album];
+const seriesName = m => m.series==='LONG' ? 'E LONG' : m.series;
+function photoLabel(m) {
+  return photoMap[m.name].seriesPhoto ? 'Фото серии PREMIUM '+seriesName(m) : 'Фото PREMIUM '+m.name;
 }
 function row(m){
-  const i=models.indexOf(m);
-  return '<tr><td><a class="name" href="'+productPage(m)+'" translate="no"><span>PREMIUM '+m.name+'</span><small>'+optionText(m)+'</small></a></td>'+
+  const i=models.indexOf(m), images=albumFor(m);
+  const type=m.series==='C'?'two':'three';
+  return '<tr class="series-'+m.series+'"><td><div class="model-info">'+
+    '<button class="photo-open" data-photo="'+i+'" aria-haspopup="dialog" aria-label="Открыть фото. '+detail(m)+'" title="'+photoLabel(m)+'">'+
+    '<img src="'+photos[images[0]].preview+'" width="80" height="60" alt=""><svg aria-hidden="true"><use href="#expand"/></svg></button>'+
+    '<a class="name" href="'+productPage(m)+'" translate="no"><span>PREMIUM '+m.name+'</span><small><svg aria-hidden="true"><use href="#'+type+'"/></svg>'+optionText(m)+'</small></a></div></td>'+
     '<td class="mode">'+m.temp+'&nbsp;°C &nbsp;/&nbsp; '+number.format(m.pressure)+'&nbsp;МПа</td>'+
     '<td class="dimension">'+m.size.join(' × ')+' мм</td>'+
-    '<td class="price">'+price(m)+(m.variant?'<small>Исполнение '+m.variant+'</small>':'')+'</td>'+
+    '<td class="price">'+price(m)+'<small>'+variants(m)+'</small></td>'+
     '<td><button class="text line-quote" data-id="'+i+'" aria-label="Запросить КП на '+detail(m)+'">Запросить КП</button></td></tr>';
 }
 const choose = () => models.filter(m=>form.every(f=>!$(f).value || String(m[f])===$(f).value));
@@ -38,6 +49,7 @@ function update(){
   $('status').textContent=count ? count+' '+({one:'модель',few:'модели',many:'моделей'})[plural] : 'Моделей по этим условиям нет';
   document.querySelector('.reset').hidden=!form.some(f=>$(f).value);
   $('priceNote').hidden=!count;
+  $('basePrice').hidden=!found.some(m=>m.series==='E');
   const more=document.querySelector('.more');
   more.hidden=count<=8;
   more.textContent=expanded ? 'Свернуть список' : 'Показать все ('+count+')';
@@ -46,7 +58,7 @@ function update(){
     else a.removeAttribute('aria-current');
   }
   $('results').innerHTML=count ? '<table class="model-table" aria-label="Модели водогрейных котлов"><thead><tr>'+
-    '<th scope="col">Модель</th><th scope="col">Температура / давление</th><th class="dimension" scope="col">Длина × ширина × высота</th><th scope="col">Цена с НДС</th><th scope="col" aria-label="Запрос"></th>'+
+    '<th scope="col">Фото и модель</th><th scope="col">Температура / давление</th><th class="dimension" scope="col">Длина × ширина × высота</th><th scope="col">Цена с НДС</th><th scope="col" aria-label="Запрос"></th>'+
     '</tr></thead><tbody>'+found.slice(0,expanded?count:8).map(row).join('')+'</tbody></table>' :
     '<div class="empty"><p>'+($('temp').value==='150'?'Перегретая вода до 150 °C доступна у E LONG.':'Попробуйте другую мощность или выберите все серии.')+'</p>'+
     '<button class="text" id="moreOptions">'+($('temp').value==='150'?'Показать все E LONG на 150 °C':'Показать все модели')+'</button></div>';
@@ -67,8 +79,8 @@ function save(scroll=false){
   if(location.hash!==hash)history.pushState(null,'',hash);
   if(scroll)goToModels();
 }
-function goToModels(){
-  $('models').focus({preventScroll:true});
+function goToModels(focus=true){
+  if(focus)$('models').focus({preventScroll:true});
   $('models').scrollIntoView({block:'start'});
 }
 function readUrl(){
@@ -99,11 +111,12 @@ $('results').addEventListener('click',ev=>{
   if(btn.id==='moreOptions'){
     apply($('temp').value==='150'?{series:'LONG',temp:150}:{});
     save(true);
-  } else quote(btn.dataset.id);
+  } else if(btn.hasAttribute('data-photo')) openPhotos(models[btn.dataset.photo],btn.querySelector('img'));
+  else quote(btn.dataset.id);
 });
 function compare(){
   const list=models.filter(m=>m.power===Number($('equal').value) && m.temp===115 && !m.container);
-  const fields=[['Ходов',m=>m.series==='C'?2:3],['Длина, мм',m=>pretty(m.size[0])],['Ширина, мм',m=>pretty(m.size[1])],['Высота, мм',m=>pretty(m.size[2])],['Цена, ₽',m=>amount(m.min).replace(/.₽$/,'').replace(/,(\d{2})$/,'<span class="cents">,$1</span>')]];
+  const fields=[['Ходов',m=>m.series==='C'?2:3],['Исполнения',m=>m.series==='LONG'?'только .01':'.01 и .02'],['Длина, мм',m=>pretty(m.size[0])],['Ширина, мм',m=>pretty(m.size[1])],['Высота, мм',m=>pretty(m.size[2])],['Цена, ₽',m=>amount(m.min).replace(/.₽$/,'').replace(/,(\d{2})$/,'<span class="cents">,$1</span>')]];
   $('matrix').innerHTML='<table aria-label="Котлы одинаковой мощности"><thead><tr><th scope="col">Серия</th>'+
     list.map(m=>'<th scope="col" translate="no">'+(m.series==='LONG'?'E LONG':m.series)+'</th>').join('')+
     '</tr></thead><tbody>'+fields.map(([name,fn])=>'<tr><th scope="row">'+name+'</th>'+list.map(m=>'<td>'+fn(m)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
@@ -116,19 +129,31 @@ $('matches').onclick=()=>{
   apply({power:$('equal').value,temp:115});
   save(true);
 };
+function initEdition(){
+  const m=models[$('chosen').value];
+  $('editionField').hidden=!m||m.series==='LONG';
+  $('edition').value=(m?.series==='LONG' || m?.container) ? '.01' : (m?.variant || '');
+  prepareEmail();
+}
 function prepareEmail(){
   const m=models[$('chosen').value];
-  const subject=m?'Запрос КП на '+detail(m):'Подбор водогрейного котла';
-  const lines=['Добрый день!','',m?'Прошу подготовить коммерческое предложение на '+detail(m)+(m.variant?', исполнение '+m.variant:'')+'.':'Прошу помочь с подбором водогрейного котла.'];
+  const execution=$('edition').value;
+  // У контейнерной модели индекс .01 уже входит в название карточки.
+  const selected=m ? detail(m).replace('C-3000.01 для контейнера','C-3000 для контейнера') : '';
+  const subject=m?'Запрос КП на '+selected:'Подбор водогрейного котла';
+  const lines=['Добрый день!','',m?'Прошу подготовить коммерческое предложение на '+selected+(execution?', исполнение '+execution:'')+'.':'Прошу помочь с подбором водогрейного котла.'];
   if(m)lines.push(productPage(m));
   lines.push('','Количество котлов: ','Город поставки: ','Контактное лицо: ','Телефон: ');
-  $('quotePrice').textContent=m?price(m)+' с НДС'+(m.variant?' за исполнение '+m.variant:''):'';
+  const listedPrice=m && execution!=='.02' ? price(m)+' с НДС' : '';
+  $('quotePrice').textContent=!m ? '' : execution==='.02' ? 'Стоимость исполнения .02 уточнит менеджер.' :
+    listedPrice+(m.series==='LONG'?' · Только исполнение .01':m.variant?' за исполнение .01':'');
   $('mail').href='mailto:premium-gas@mail.ru?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\r\n'));
 }
-$('chosen').onchange=prepareEmail;
+$('chosen').onchange=initEdition;
+$('edition').onchange=prepareEmail;
 function quote(id){
   $('chosen').value=id ?? (choose().length===1 ? String(models.indexOf(choose()[0])) : '');
-  prepareEmail();$('inquiry').showModal();
+  initEdition();$('inquiry').showModal();
 }
 for(const btn of document.querySelectorAll('[data-quote]'))btn.onclick=()=>quote();
 for(const btn of document.querySelectorAll('[data-dialog]'))btn.onclick=()=>{
@@ -148,7 +173,7 @@ for(const d of document.querySelectorAll('dialog')){
   });
 }
 readUrl();
-if(location.hash.startsWith('#models'))requestAnimationFrame(goToModels);
+if(location.hash.startsWith('#models'))requestAnimationFrame(()=>goToModels(false));
 
 // Срезы показаны для трёх реальных сборок на 2 500 кВт. Выбор мощности меняет таблицу.
 const comparison=$('comparison'), detailView=$('detail');
@@ -253,3 +278,97 @@ viewport.addEventListener('lostpointercapture',()=>{
 if(location.hash==='#compare'||document.body.dataset.start==='compare'){
   document.querySelector('.compare').click();
 }
+
+// Заводские фотографии открываются независимо от ссылки на товар.
+// В режиме сайта загружается один выбранный кадр, общий снимок подписан по серии.
+const albumDialog=$('photos'), albumWindow=$('photoWindow'), zoomPhoto=$('photoZoom');
+let activeAlbum=[], frameIndex=0, startTouch=null;
+function photoScale(enlarged){
+  albumWindow.classList.toggle('enlarged',enlarged);
+  zoomPhoto.setAttribute('aria-pressed',String(enlarged));
+  zoomPhoto.querySelector('span').textContent=enlarged?'Уменьшить':'Увеличить';
+  albumWindow.scrollLeft=enlarged?(albumWindow.scrollWidth-albumWindow.clientWidth)/2:0;
+  albumWindow.scrollTop=enlarged?(albumWindow.scrollHeight-albumWindow.clientHeight)/2:0;
+}
+function showPhoto(index){
+  frameIndex=(index+activeAlbum.length)%activeAlbum.length;
+  const slide=photos[activeAlbum[frameIndex]];
+  const count=(frameIndex+1)+' из '+activeAlbum.length;
+  $('photoCount').textContent=count;
+  $('photoStrip').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===frameIndex)));
+  const img=$('largePhoto');
+  img.alt=$('photoTitle').textContent+', фото '+count;
+  img.onerror=()=>{
+    img.onerror=null;
+    img.src=slide.preview;
+    $('photoCount').textContent=count+' · Эскиз';
+  };
+  albumWindow.style.backgroundImage='url("'+slide.preview+'")';
+  img.onload=()=>{albumWindow.style.backgroundImage='';img.style.opacity='1';};
+  img.style.opacity='0';
+  img.src=slide.src;
+  photoScale(false);
+}
+function openPhotos(m,thumb){
+  activeAlbum=albumFor(m);
+  $('photoTitle').textContent=photoLabel(m);
+  $('photoCaption').textContent=photoMap[m.name].seriesPhoto ?
+    'Внешний вид зависит от мощности. Выбрано '+m.name+' · '+m.temp+'\u00a0°C.' :
+    optionText(m)+' · '+pretty(m.power)+' кВт';
+  $('photoStrip').replaceChildren(...activeAlbum.map((key,i)=>{
+    const b=document.createElement('button'),img=new Image();
+    img.alt='';img.src=photos[key].preview;
+    b.append(img);
+    b.setAttribute('aria-label','Показать фото '+(i+1));
+    b.onclick=()=>showPhoto(i);
+    return b;
+  }));
+  // Фиксируем размер рамки, чтобы при перелистывании кнопки оставались на месте.
+  const ratio=Math.min(1.17,Math.max(.58,(thumb.naturalHeight/thumb.naturalWidth)||.8));
+  albumWindow.style.setProperty('--photo-height',ratio*100+'vw');
+  albumWindow.style.setProperty('--large-height',Math.min(590,ratio*806)+'px');
+  showPhoto(0);
+  albumDialog.showModal();
+  albumDialog.scrollTop=0;
+}
+albumDialog.querySelector('.prev').onclick=()=>showPhoto(frameIndex-1);
+albumDialog.querySelector('.next').onclick=()=>showPhoto(frameIndex+1);
+zoomPhoto.onclick=()=>photoScale(!albumWindow.classList.contains('enlarged'));
+albumWindow.addEventListener('click',e=>{
+  if(e.detail)zoomPhoto.click();
+});
+albumDialog.addEventListener('keydown',e=>{
+  if(albumWindow.classList.contains('enlarged')||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    showPhoto(frameIndex+(e.key==='ArrowRight'?1:-1));
+  }
+});
+albumWindow.addEventListener('touchstart',e=>{
+  startTouch=(!albumWindow.classList.contains('enlarged')&&e.touches.length===1)?e.touches[0]:null;
+},{passive:true});
+// При горизонтальном жесте листаем только слайды, без прокрутки документа.
+albumWindow.addEventListener('touchmove',e=>{
+  if(e.touches.length>1)startTouch=null;
+  if(!startTouch||!e.cancelable)return;
+  const dx=Math.abs(e.touches[0].clientX-startTouch.clientX);
+  const dy=Math.abs(e.touches[0].clientY-startTouch.clientY);
+  if(dx>8 && dx>1.5*dy)e.preventDefault();
+},{passive:false});
+albumWindow.addEventListener('touchend',e=>{
+  if(!startTouch)return;
+  const dx=e.changedTouches[0].clientX-startTouch.clientX,dy=e.changedTouches[0].clientY-startTouch.clientY;
+  startTouch=null;
+  if(Math.abs(dx)>44&&Math.abs(dx)>1.5*Math.abs(dy)){
+    if(e.cancelable)e.preventDefault();
+    showPhoto(frameIndex+(dx<0?1:-1));
+  }
+},{passive:false});
+albumWindow.addEventListener('touchcancel',()=>{ startTouch=null; });
+albumDialog.addEventListener('close',()=>{
+  startTouch=null;
+  const photo=$('largePhoto');
+  photo.onerror=photo.onload=null;
+  photo.removeAttribute('src');
+  $('photoStrip').replaceChildren();
+});

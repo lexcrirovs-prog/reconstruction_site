@@ -1,7 +1,7 @@
 {
   "name": "Водогрейные котлы PREMIUM",
-  "version": "2026.12.20.1",
-  "date": "2026-12-20",
+  "version": "2026.12.23.1",
+  "date": "2026-12-23",
   "priceDate": "2026-12-18",
   "cutaways": 3,
   "author": "OpenAI Codex / GPT-6",
@@ -11,8 +11,12 @@
   "preview": {
     "url": "https://prgz.ru/testpr/",
     "comparisonUrl": "https://prgz.ru/testpr/#compare",
-    "publishedAt": "2026-12-21T11:07:14Z",
-    "sha256": "48d4ded0c76078faa0124d11f06f60f4733319be801e1677e175e0f185bd8ffd"
+    "publishedAt": "2026-12-23T15:23:05.796904Z",
+    "sha256": "3fd956c7985ef4c984216a5f7bbdf38986c49a4140fdb32a619ef2048384c640",
+    "selectionUrl": "https://prgz.ru/testpr/#models?power=2500"
   },
-  "publishedToMainCatalog": false
+  "publishedToMainCatalog": false,
+  "photos": 46,
+  "galleries": 17,
+  "standaloneSha256": "5e527723562641c7ee489048f34c2d8edad9c1cbbaa467d469568480c81446cb"
 }

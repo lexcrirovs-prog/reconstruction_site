@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex,nofollow">
   <title>Водогрейные котлы PREMIUM | Премиум Газ</title>
-  <!-- Макет 2026.12.20.1 • 20.12.2026 • Codex / GPT-6. Без отправки заявок. -->
+  <!-- Макет 2026.12.23.1 • 23.12.2026 • Codex / GPT-6. Без отправки заявок. -->
   <style>{{STYLE}}</style>
 </head>
 <body>
@@ -17,6 +17,7 @@
   <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
   <symbol id="phone" viewBox="0 0 24 24"><path d="M6.8 3H4.4A1.7 1.7 0 0 0 2.8 5a18.7 18.7 0 0 0 16.3 16.3 1.7 1.7 0 0 0 1.9-1.6v-2.6a2 2 0 0 0-1.5-2l-3.1-.7a1.8 1.8 0 0 0-1.8.5L13 16.3A14.4 14.4 0 0 1 7.7 11l1.5-1.6a2 2 0 0 0 .4-1.8l-.8-3.1a2 2 0 0 0-2-1.5Z"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></symbol>
   <symbol id="enlarge" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></symbol>
   <symbol id="motion" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
   <symbol id="continue" viewBox="0 0 24 24"><path d="M7.5 4 20 12 7.5 20Z" fill="currentColor"/></symbol>
@@ -79,7 +80,7 @@
       <label>Серия<span class="select"><select id="series" name="series"><option value="">Все серии</option><option value="C">C</option><option value="E">E</option><option value="LONG">E LONG</option></select><svg aria-hidden="true"><use href="#down"/></svg></span></label>
       <label>Температура воды на выходе<span class="select"><select id="temp" name="temp"><option value="">Любая</option><option value="115">До 115 °C</option><option value="150">До 150 °C, перегретая вода</option></select><svg aria-hidden="true"><use href="#down"/></svg></span></label>
     </div>
-    <div class="report"><p aria-live="polite" id="status"></p><span id="priceNote">Цены с НДС на 18.12.2026</span></div>
+    <div class="report"><p aria-live="polite" id="status"></p><span id="priceNote">Цены с НДС на 18.12.2026<span id="basePrice"> · Цена E — за исполнение&nbsp;.01</span></span></div>
     <div id="results"></div>
     <button class="secondary more" hidden>Показать все модели</button>
   </section>
@@ -129,12 +130,31 @@
   <div class="dialogbar"><h2 id="quote-title">Запросить КП</h2><button class="icon close" aria-label="Закрыть запрос"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
   <div class="inside">
     <label>Модель котла<span class="select"><select id="chosen" name="model"></select><svg aria-hidden="true"><use href="#down"/></svg></span></label>
+    <label id="editionField" hidden>Исполнение<span class="select"><select id="edition" name="edition"><option value="">Уточнить при подборе</option><option>.01</option><option>.02</option></select><svg aria-hidden="true"><use href="#down"/></svg></span></label>
     <p id="quotePrice" aria-live="polite"></p>
     <p class="note">Запрос откроется в вашей почте. Добавьте контакты и количество котлов перед отправкой.</p>
     <a class="primary" id="mail" href="mailto:premium-gas@mail.ru">Подготовить письмо</a>
     <a class="text direct" href="tel:+78007005133">8 800 700-51-33</a>
   </div>
 </dialog>
+<dialog id="photos" aria-labelledby="photoTitle" aria-describedby="photoCaption">
+  <div class="dialogbar">
+    <h2 id="photoTitle" translate="no"></h2>
+    <button class="icon close" aria-label="Закрыть фотографии" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+  </div>
+  <p id="photoCaption"></p>
+  <div class="photo-window" id="photoWindow" tabindex="0" aria-label="Фотография котла. Листайте влево и вправо">
+    <img id="largePhoto" alt="" draggable="false">
+  </div>
+  <div class="photo-actions">
+    <button class="icon prev" aria-label="Предыдущее фото"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+    <span id="photoCount" aria-live="polite" aria-atomic="true"></span>
+    <button class="icon next" aria-label="Следующее фото"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+    <button id="photoZoom" class="toggle" aria-pressed="false"><svg aria-hidden="true"><use href="#enlarge"/></svg><span>Увеличить</span></button>
+  </div>
+  <div id="photoStrip" role="group" aria-label="Ракурсы котла"></div>
+</dialog>
+<script type="application/json" id="photoData">{{PHOTOS}}</script>
 <script type="application/json" id="data">{{DATA}}</script>
 <script>{{JS}}</script>
 <!-- {{FONT_LICENSE}} -->

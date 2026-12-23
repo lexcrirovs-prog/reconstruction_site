@@ -1,4 +1,4 @@
-// Проверка макета • 20.12.2026 • Codex / GPT-6. Используется установленный Playwright.
+// Проверка макета • 23.12.2026 • Codex / GPT-6. Используется установленный Playwright.
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {chromium}=require('playwright');
@@ -25,7 +25,7 @@ async function verify(browser,width){
   }
   await fit('first screen');
   assert.equal(await page.locator('.pair.three article').count(),2);
-  assert(await page.evaluate(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0)));
+  assert(await page.evaluate(()=>[...document.images].every(i=>i.id==='largePhoto' ? !i.hasAttribute('src') : i.complete&&i.naturalWidth>0)));
   await page.locator('.more').click();
   const links=page.locator('#results a.name');
   assert.equal(await links.count(),35);
@@ -34,7 +34,49 @@ async function verify(browser,width){
   for(const [i,m] of data.entries()){
     assert.equal(results[i][0],'https://kotelpremium.ru'+m.url);
     assert.ok(clean(results[i][1]).includes(cost(m)+'₽'));
-    if(m.series==='E')assert.equal(clean(results[i][1]),'от'+cost(m)+'₽Исполнение.01');
+    const prefix=m.series==='LONG'||m.container?'':'от';
+    const edition=m.series==='LONG'?'Толькоисполнение.01':'Возможныисполнения.01и.02';
+    assert.equal(clean(results[i][1]),prefix+cost(m)+'₽'+edition);
+  }
+  assert.equal(await page.locator('.photo-open').count(),35);
+  await page.waitForFunction(()=>[...document.querySelectorAll('.photo-open img')].every(img=>img.naturalWidth>80));
+  const thumb=page.locator('.series-E .photo-open').first();
+  await thumb.scrollIntoViewIfNeeded();
+  const before=await page.evaluate(()=>scrollY);
+  await thumb.click();
+  await page.waitForFunction(()=>document.querySelector('#largePhoto').naturalWidth>500);
+  assert.equal(await page.locator('#photoTitle').textContent(),'Фото серии PREMIUM E');
+  assert.equal(await page.locator('#photoCount').textContent(),'1 из 2');
+  await fit('gallery');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('#photoCount').textContent(),'2 из 2');
+  await page.locator('#photos .prev').click();
+  await page.locator('#photoZoom').click();
+  assert(await page.locator('#photoWindow').evaluate(v=>v.scrollWidth>v.clientWidth));
+  await page.locator('#photoZoom').click();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#photos').isVisible(),false);
+  assert(Math.abs(before-await page.evaluate(()=>scrollY))<3);
+  if(width===390||width===1440){
+    for(const [i,m] of data.entries()){
+      await page.locator('.photo-open').nth(i).click();
+      await page.waitForFunction(()=>document.querySelector('#largePhoto').naturalWidth>450);
+      await fit('photo '+m.name);
+      await page.locator('#photos .close').click();
+      await page.locator('.line-quote').nth(i).click();
+      const locked=m.series==='LONG';
+      assert.equal(await page.locator('#editionField').isVisible(),!locked);
+      const mail=async()=>decodeURIComponent(await page.locator('#mail').getAttribute('href'));
+      if(locked){
+        assert((await mail()).includes('исполнение .01'));
+        assert(!(await mail()).includes('исполнение .02'));
+      }else{
+        await page.selectOption('#edition','.02');
+        assert((await mail()).includes('исполнение .02'));
+        assert(!(await page.locator('#quotePrice').textContent()).includes('₽'));
+      }
+      await page.locator('#inquiry .close').click();
+    }
   }
   await page.locator('.compare').click();
   assert.equal(await page.locator('.cut-open').count(),3);
@@ -59,6 +101,7 @@ async function verify(browser,width){
   for(const p of [2500,3500,4000,5000]){
     await page.selectOption('#equal',String(p));
     await fit('compare '+p);
+    assert.deepEqual((await page.locator('#matrix tbody tr').nth(1).locator('td').allInnerTexts()).map(clean),['.01и.02','.01и.02','только.01']);
     const values=await page.locator('#matrix tr:last-child td').allInnerTexts();
     assert.deepEqual(values.map(clean),data.filter(m=>m.power===p&&m.temp===115).map(cost));
   }
@@ -104,7 +147,7 @@ async function verify(browser,width){
   try{
     for(const group of [[320,360,375,390,430],[600,680,768,879,880],[960,1024,1280,1366,1440,1920]]){
       const res=await Promise.allSettled(group.map(w=>verify(browser,w)));
-      for(const r of res)if(r.status==='rejected')errors.push(r.reason.message);
+      for(const r of res)if(r.status==='rejected')errors.push(r.reason.stack||r.reason.message);
     }
     // Проверяем декодирование встроенных роликов, остановку и настройки движения.
     const demo=await browser.newPage({offline:true,viewport:{width:1366,height:840},reducedMotion:'reduce'});

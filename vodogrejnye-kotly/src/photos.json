@@ -1,0 +1,250 @@
+{
+  "models": {
+    "C-250": {
+      "album": "c-250",
+      "seriesPhoto": false
+    },
+    "C-500": {
+      "album": "c-500",
+      "seriesPhoto": false
+    },
+    "C-750": {
+      "album": "c-750",
+      "seriesPhoto": false
+    },
+    "C-1000": {
+      "album": "c-1000",
+      "seriesPhoto": false
+    },
+    "E-1000": {
+      "album": "e",
+      "seriesPhoto": true
+    },
+    "C-1250": {
+      "album": "c-1250",
+      "seriesPhoto": false
+    },
+    "C-1500": {
+      "album": "c-1500",
+      "seriesPhoto": false
+    },
+    "E-1500": {
+      "album": "e",
+      "seriesPhoto": true
+    },
+    "C-1750": {
+      "album": "c-1750",
+      "seriesPhoto": false
+    },
+    "C-2000": {
+      "album": "c-2500",
+      "seriesPhoto": true
+    },
+    "E-2000": {
+      "album": "e",
+      "seriesPhoto": true
+    },
+    "C-2500": {
+      "album": "c-2500",
+      "seriesPhoto": false
+    },
+    "E-2500": {
+      "album": "e",
+      "seriesPhoto": true
+    },
+    "E LONG-2500": {
+      "album": "long-4000",
+      "seriesPhoto": true
+    },
+    "C-3000": {
+      "album": "c-3000",
+      "seriesPhoto": false
+    },
+    "C-3000.01": {
+      "album": "container",
+      "seriesPhoto": false
+    },
+    "E-3000": {
+      "album": "e",
+      "seriesPhoto": true
+    },
+    "C-3500": {
+      "album": "c-3500",
+      "seriesPhoto": false
+    },
+    "E-3500": {
+      "album": "e",
+      "seriesPhoto": true
+    },
+    "E LONG-3500": {
+      "album": "long-4000",
+      "seriesPhoto": true
+    },
+    "C-4000": {
+      "album": "c-4000",
+      "seriesPhoto": false
+    },
+    "E-4000": {
+      "album": "e",
+      "seriesPhoto": true
+    },
+    "E LONG-4000": {
+      "album": "long-4000",
+      "seriesPhoto": true
+    },
+    "C-5000": {
+      "album": "c-5000",
+      "seriesPhoto": false
+    },
+    "E-5000": {
+      "album": "e",
+      "seriesPhoto": true
+    },
+    "E LONG-5000": {
+      "album": "long-6000",
+      "seriesPhoto": true
+    },
+    "C-6000": {
+      "album": "c-5000",
+      "seriesPhoto": true
+    },
+    "E LONG-6000": {
+      "album": "long-6000",
+      "seriesPhoto": true
+    },
+    "E LONG-7000": {
+      "album": "long-7000",
+      "seriesPhoto": true
+    }
+  },
+  "albums": {
+    "c-250": [
+      "c-250-1",
+      "c-250-2"
+    ],
+    "c-500": [
+      "c-500-1",
+      "c-500-2",
+      "c-500-3"
+    ],
+    "c-750": [
+      "c-750-1",
+      "c-750-2",
+      "c-750-3"
+    ],
+    "c-1000": [
+      "c-1000-1",
+      "c-1000-2"
+    ],
+    "c-1250": [
+      "c-1250-1",
+      "c-1250-2",
+      "c-1250-3"
+    ],
+    "c-1500": [
+      "c-1500-1",
+      "c-1500-2",
+      "c-1500-3"
+    ],
+    "c-1750": [
+      "c-1750-1",
+      "c-1750-2",
+      "c-1750-3"
+    ],
+    "c-2500": [
+      "c-2500-1",
+      "c-2500-2",
+      "c-2500-3"
+    ],
+    "c-3000": [
+      "c-3000-1",
+      "c-3000-2"
+    ],
+    "container": [
+      "container-1",
+      "container-2"
+    ],
+    "c-3500": [
+      "c-3500-1",
+      "c-3500-2",
+      "c-3500-3"
+    ],
+    "c-4000": [
+      "c-4000-1",
+      "c-4000-2",
+      "c-4000-3"
+    ],
+    "c-5000": [
+      "c-5000-1",
+      "c-5000-2",
+      "c-5000-3"
+    ],
+    "e": [
+      "e-1",
+      "e-2"
+    ],
+    "long-4000": [
+      "long-4000-1",
+      "long-4000-2"
+    ],
+    "long-6000": [
+      "long-6000-1",
+      "long-6000-2",
+      "long-6000-3"
+    ],
+    "long-7000": [
+      "long-7000-1",
+      "long-7000-2",
+      "long-7000-3",
+      "long-7000-4"
+    ]
+  },
+  "sources": {
+    "c-250-1": "https://kotelpremium.ru/upload/65afb0bcebc2d-Premium-250.jpg",
+    "c-250-2": "https://kotelpremium.ru/upload/65afcfd5900a6-Premium-2501.jpg",
+    "c-500-1": "https://kotelpremium.ru/upload/65ccc7b57a9c3-PremiumC-5001.jpg",
+    "c-500-2": "https://kotelpremium.ru/upload/65ccc7b57aea8-PremiumC-5002.jpg",
+    "c-500-3": "https://kotelpremium.ru/upload/65ccc7b57b3f8-PremiumC-5003.jpg",
+    "c-750-1": "https://kotelpremium.ru/upload/67dbf723287a0-PremiumC-7501.jpg",
+    "c-750-2": "https://kotelpremium.ru/upload/65fbe182c515e-PremiumC-7503.jpg",
+    "c-750-3": "https://kotelpremium.ru/upload/65fbdbc97c240-PremiumC-750.jpg",
+    "c-1000-1": "https://kotelpremium.ru/upload/66b5f88975923-2.jpg",
+    "c-1000-2": "https://kotelpremium.ru/upload/66b5f895ee036-3.jpg",
+    "c-1250-1": "https://kotelpremium.ru/upload/65ccc778238d2-PremiumC-12502.jpg",
+    "c-1250-2": "https://kotelpremium.ru/upload/65ccc77823492-PremiumC-12501.jpg",
+    "c-1250-3": "https://kotelpremium.ru/upload/65ccc77823b76-PremiumC-12503.jpg",
+    "c-1500-1": "https://kotelpremium.ru/upload/657702b669daf-PremiumC-15005.jpg",
+    "c-1500-2": "https://kotelpremium.ru/upload/657702b66a225-PremiumC-1500.jpg",
+    "c-1500-3": "https://kotelpremium.ru/upload/6577034b8736c-PremiumC-15001.jpg",
+    "c-1750-1": "https://kotelpremium.ru/upload/65fbdb82c6b99-PremiumC-17502.jpg",
+    "c-1750-2": "https://kotelpremium.ru/upload/65fbe21f37a38-PremiumC-1750.jpg",
+    "c-1750-3": "https://kotelpremium.ru/upload/65fbe20a198d4-PremiumC-17503.jpg",
+    "c-2500-1": "https://kotelpremium.ru/upload/65ba5aaede6a0-20240126_120308.jpg",
+    "c-2500-2": "https://kotelpremium.ru/upload/65ba58dde2676-20240126_120200.jpg",
+    "c-2500-3": "https://kotelpremium.ru/upload/65ba597bbba32-20240126_120325.jpg",
+    "c-3000-1": "https://kotelpremium.ru/upload/67505034411ec-PremiumC-3000.jpg",
+    "c-3000-2": "https://kotelpremium.ru/upload/6750503bbc234-PremiumC-30002.jpg",
+    "container-1": "https://kotelpremium.ru/upload/6b19730f30df2-1.jpg",
+    "container-2": "https://kotelpremium.ru/upload/6b1973184ed75-3.jpg",
+    "c-3500-1": "https://kotelpremium.ru/upload/68109b52a34d4-Premium35002.jpg",
+    "c-3500-2": "https://kotelpremium.ru/upload/68109b52a2a9c-premium-3500.jpg",
+    "c-3500-3": "https://kotelpremium.ru/upload/68109b52a133b-premium-35003.jpg",
+    "c-4000-1": "https://kotelpremium.ru/upload/67923dffcaa6c-PremiumC-40002.jpg",
+    "c-4000-2": "https://kotelpremium.ru/upload/67923dffcb1bf-1_2.jpg",
+    "c-4000-3": "https://kotelpremium.ru/upload/67923dffcb438-1.jpg",
+    "c-5000-1": "https://kotelpremium.ru/upload/68404508702a1-PremiumC-50004.jpg",
+    "c-5000-2": "https://kotelpremium.ru/upload/68404508706c2-PremiumC-50006.jpg",
+    "c-5000-3": "https://kotelpremium.ru/upload/68404508709ab-PremiumC-5000.jpg",
+    "e-1": "https://kotelpremium.ru/upload/6b1bd2b7d273c-4.jpg",
+    "e-2": "https://kotelpremium.ru/upload/6b1bdcc11289b-1.jpg",
+    "long-4000-1": "https://kotelpremium.ru/upload/67e66a6f0d00d-PremiumE-40002.jpg",
+    "long-4000-2": "https://kotelpremium.ru/upload/67e66a6f0d577-PremiumE-40004.jpg",
+    "long-6000-1": "https://kotelpremium.ru/upload/67e69f4757ef8-PremiumE-60004.jpg",
+    "long-6000-2": "https://kotelpremium.ru/upload/67e69f4757c93-PremiumE-60003.jpg",
+    "long-6000-3": "https://kotelpremium.ru/upload/67e69f4757957-PremiumE-60002.jpg",
+    "long-7000-1": "https://kotelpremium.ru/upload/68e615ee8246d-PremiumE-70001.jpg",
+    "long-7000-2": "https://kotelpremium.ru/upload/68e6164c62e67-PremiumE-700031.jpg",
+    "long-7000-3": "https://kotelpremium.ru/upload/68e616465ae2a-PremiumE-700041.jpg",
+    "long-7000-4": "https://kotelpremium.ru/upload/68e615ee83998-PremiumE-700021.jpg"
+  }
+}
