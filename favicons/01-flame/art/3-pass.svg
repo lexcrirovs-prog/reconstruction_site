@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Пламя · Три хода дымовых газов</title>
+<defs><linearGradient id="stream" gradientUnits="userSpaceOnUse" x1="31" y1="11" x2="34" y2="57"><stop offset="0" stop-color="#2247C4"/><stop offset="0.34" stop-color="#2247C4"/><stop offset="0.75" stop-color="#1866E3"/><stop offset="1" stop-color="#319FEF"/></linearGradient></defs>
+<path d="M64 12 47 0V6H16A16 16 0 0 0 16 38H47A5 5 0 0 1 47 48H21Q23 54 18.5 60H47A17 17 0 0 0 47 26H16A4 4 0 0 1 16 18H47V24Z" fill="url(#stream)"/>
+<path d="M8.5 30C3.8 28.6 .3 24.7 .3 19.7C.3 12.2 9.2 9.1 8.1 0C15.1 3.6 18 9.3 16.6 15.2C18.7 14.2 20.3 12.1 20.8 9.4C27.2 18.3 23.9 27.2 15.5 30C20.3 23.7 13.2 20.3 12.4 16.3C11.6 21.2 4.4 23.8 8.5 30Z" fill="#319FEF" transform="translate(0 39) scale(0.7417)"/>
+</svg>

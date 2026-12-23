@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Фавиконы котлов PREMIUM</title>
+<link id="tab-icon" rel="icon" type="image/png" sizes="16x16" href="01-flame/png/3-pass-16.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:white;--ink:#142035;--muted:#556578;--rule:#dfe5ed;--accent:#224fcf;--selected:#f1f6ff;--wash:#f4f6f9;--ring:#9fbdf4;--brand:#2356c8;--dim:#647284}
+body.night{color-scheme:dark;--paper:#161e2b;--ink:#f1f5fd;--muted:#b7c3d3;--dim:#a6b1c4;--rule:#374356;--accent:#8db8ff;--selected:#202f48;--wash:#222c3b;--ring:#6289c7;--brand:#89b9ff}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif}
+main{width:min(1300px,94vw);margin:auto;padding:clamp(20px,3.5vh,48px) 8px 20px}
+h1,h2,h3,p{margin:0}button,a{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;padding:0}a{text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header,.tools,.download,.selection,.files,.tool,.hint,.tab{display:flex;align-items:center}
+header{justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:1px solid var(--rule);padding:0 0 23px}
+.overline{font-size:12px;color:var(--brand);font-weight:700;letter-spacing:1.4px}
+h1{font-size:clamp(29px,3.2vw,45px);letter-spacing:-1.4px;font-weight:700;line-height:1.12;margin-top:9px}
+.tools,.files{gap:9px}
+.tool,.files a{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;line-height:1.1;padding:0 15px;height:42px;border:1px solid var(--rule);border-radius:9px;white-space:nowrap}
+.tool svg{width:17px;height:17px;flex:none}
+.tool:hover,.tool[aria-pressed="true"],.files a:hover{background-color:var(--selected);border-color:var(--ring);color:var(--brand)}
+#flow{min-width:190px}
+.board{display:grid;grid-template-columns:17% repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(2,auto);margin:15px 0 0;align-items:stretch}
+.title{display:flex;color:var(--ink);align-items:center;justify-content:center;padding:6px 0 16px;font-weight:600;white-space:nowrap;font-size:clamp(19px,2vw,25px);letter-spacing:-.55px}
+.title span{display:inline-block;color:var(--dim);font-size:13px;letter-spacing:.8px;font-weight:600;margin:5px 12px 0 0}
+.rowtitle{display:flex;flex-direction:column;justify-content:center;padding:0 10px 0 0}
+.rowtitle h3{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.5px;font-weight:700}
+.rowtitle p{margin-top:4px;color:var(--muted);font-size:16px}
+.two{color:var(--muted)}.three{color:var(--accent)}
+.compare{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,50px);border:1px solid transparent;border-radius:15px;min-height:clamp(175px,24vh,252px);margin:4px 5px}
+.compare:hover{background:var(--wash)}
+.compare[aria-pressed="true"]{border-color:var(--ring);background:var(--selected)}
+.compare[aria-pressed="true"]::before{position:absolute;content:"";width:14px;height:7px;top:15px;right:15px;transform:rotate(-45deg);border:solid var(--accent);border-width:0 0 2.5px 2.5px}
+.mark{display:block;width:clamp(104px,min(11.6vw,16.5vh),165px);aspect-ratio:1;position:relative}
+.mark img,.mark svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mark svg{overflow:visible;opacity:0}
+.moving .mark svg{opacity:1}
+.moving .mark path{animation:pass var(--dur,2.7s) linear infinite}
+@keyframes pass{0%{stroke-dashoffset:8;opacity:0}7%{opacity:1}85%{opacity:1}94%,100%{stroke-dashoffset:-102;opacity:0}}
+.sizes{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--muted);font-size:12px;font-weight:500;line-height:1.3}
+.sample{display:flex;flex-direction:column;align-items:center;gap:5px}
+.hint{font-size:14px;color:var(--muted);justify-content:center;text-align:center;padding:15px 0 20px}
+.download{justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule);padding:20px 0}
+.selection{gap:18px}
+.tab{background:var(--wash);border-radius:9px;gap:10px;padding:11px 14px;font-size:14px}
+.tab img{width:16px;height:16px}.tab svg{width:14px;height:14px;margin-left:14px}
+.files a{font-size:14px;min-width:70px}.files a.primary{background:var(--brand);border-color:var(--brand);color:var(--paper)}
+.files a.primary:hover{filter:brightness(.92)}
+footer{padding:16px 0 0;border-top:1px solid var(--rule);display:flex;align-items:baseline;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}
+footer span{white-space:nowrap}
+.mobile{display:none}
+@media(max-width:1000px){header{align-items:start;flex-direction:column;gap:16px;padding-bottom:15px}.selection{gap:10px}.compare{gap:16px}.rowtitle p{font-size:14px}.compare{min-height:173px}.mark{width:100px}.title span{margin-right:6px}.tab svg{margin-left:1px}.files a{padding:0 12px}.download{gap:12px}.selection strong{font-size:14px}}
+@media(max-width:760px){
+ main{width:100%;padding:20px clamp(12px,4vw,24px)}
+ .board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:6px;margin-top:0}
+ header{gap:18px}h1{font-size:clamp(25px,5vw,32px);letter-spacing:-.8px}.overline{font-size:10px}
+ .tool{font-size:13px;height:40px;padding:0 11px;gap:6px}#flow{min-width:0}.tools{width:100%;gap:8px}.tools button{flex:auto}
+ .rowtitle{display:none}.title{grid-column:1/-1!important;grid-row:auto!important;border-top:1px solid var(--rule);justify-content:flex-start;font-size:22px;padding:13px 0 5px;gap:6px}
+ .title:first-child{border-top:0}.title span{margin-top:3px}
+ .compare{flex-direction:column;gap:12px;margin:0 0 9px;padding:12px 3px 13px;min-height:0;grid-column:auto!important;grid-row:auto!important}
+ .mark{width:clamp(80px,23vw,122px)}
+ .mobile{display:block;font-size:14px;font-weight:600}.compare[aria-pressed="true"]::before{width:10px;height:5px;top:11px;right:10px}
+ .sizes,.sample{flex-direction:row}.sizes{gap:12px;font-size:10px}.sample{gap:4px}.sizes .sample:nth-child(2) img{width:32px;height:32px}
+ .hint{padding:4px 0 17px;font-size:13px}
+ .selection,.download,.files{width:100%}.selection{justify-content:space-between;flex-wrap:wrap}
+ .files a{flex:auto;min-width:0;padding:0 7px;font-size:13px}
+ footer{flex-direction:column}.tab{padding:9px}
+}
+@media(max-width:370px){.tool{font-size:12px;padding:0 7px}.tool svg{width:14px;height:14px}.sizes span{font-size:0}.compare{gap:7px}.tools{flex-wrap:wrap}.title{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="overline">KOTELPREMIUM.RU &nbsp;/&nbsp; ФАВИКОНЫ</p><h1>Движение дымовых газов</h1></div>
+<div class="tools">
+<button class="tool" type="button" id="flow" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1 15 8 3 15Z"/></svg><span>Показать движение</span></button>
+<button class="tool" type="button" id="theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="7.6"/><path d="M9 1.4a7.6 7.6 0 0 0 0 15.2Z" fill="currentColor"/></svg><span>Тёмный фон</span></button>
+</div>
+</header>
+<section class="board" id="board" aria-label="Три пары фавиконов"></section>
+<p class="hint">Нажмите на знак, чтобы увидеть его на вкладке браузера и выбрать для скачивания.</p>
+<div class="download">
+<div class="selection" aria-live="polite"><div class="tab"><img id="small" alt="" width="16" height="16"><span>Котлы PREMIUM</span><svg aria-hidden="true" viewBox="0 0 16 16"><path stroke="currentColor" stroke-width="1.6" d="m3 3 10 10M13 3 3 13"/></svg></div><strong id="selection"></strong></div>
+<nav class="files" aria-label="Скачать выбранный знак">
+<a class="primary" id="svg" download>Скачать SVG</a>
+<a id="ico" download>ICO</a>
+<a id="png" download>PNG 512</a>
+</nav>
+</div>
+<footer><p>Схема показывает число ходов. Расположение патрубков зависит от модели котла.</p><span>PREMIUM &nbsp;·&nbsp; 23.12.2026</span></footer>
+<noscript>Для интерактивного сравнения нужен JavaScript. Все шесть знаков также показаны в файле preview.png.</noscript>
+</main>
+<script>
+'use strict';
+const artwork=[
+  {
+    "id": "01-flame-2-pass",
+    "svg": "01-flame/2-pass.svg",
+    "ico": "01-flame/2-pass.ico",
+    "day": {
+      "16": "01-flame/png/2-pass-16.png",
+      "32": "01-flame/png/2-pass-32.png",
+      "512": "01-flame/png/2-pass-512.png",
+      "hero": "01-flame/art/2-pass.svg"
+    },
+    "dark": {
+      "16": "01-flame/png/2-pass-dark-16.png",
+      "32": "01-flame/png/2-pass-dark-32.png",
+      "512": "01-flame/png/2-pass-dark-512.png",
+      "hero": "01-flame/art/2-pass-dark.svg"
+    }
+  },
+  {
+    "id": "01-flame-3-pass",
+    "svg": "01-flame/3-pass.svg",
+    "ico": "01-flame/3-pass.ico",
+    "day": {
+      "16": "01-flame/png/3-pass-16.png",
+      "32": "01-flame/png/3-pass-32.png",
+      "512": "01-flame/png/3-pass-512.png",
+      "hero": "01-flame/art/3-pass.svg"
+    },
+    "dark": {
+      "16": "01-flame/png/3-pass-dark-16.png",
+      "32": "01-flame/png/3-pass-dark-32.png",
+      "512": "01-flame/png/3-pass-dark-512.png",
+      "hero": "01-flame/art/3-pass-dark.svg"
+    }
+  },
+  {
+    "id": "02-boiler-2-pass",
+    "svg": "02-boiler/2-pass.svg",
+    "ico": "02-boiler/2-pass.ico",
+    "day": {
+      "16": "02-boiler/png/2-pass-16.png",
+      "32": "02-boiler/png/2-pass-32.png",
+      "512": "02-boiler/png/2-pass-512.png",
+      "hero": "02-boiler/art/2-pass.svg"
+    },
+    "dark": {
+      "16": "02-boiler/png/2-pass-dark-16.png",
+      "32": "02-boiler/png/2-pass-dark-32.png",
+      "512": "02-boiler/png/2-pass-dark-512.png",
+      "hero": "02-boiler/art/2-pass-dark.svg"
+    }
+  },
+  {
+    "id": "02-boiler-3-pass",
+    "svg": "02-boiler/3-pass.svg",
+    "ico": "02-boiler/3-pass.ico",
+    "day": {
+      "16": "02-boiler/png/3-pass-16.png",
+      "32": "02-boiler/png/3-pass-32.png",
+      "512": "02-boiler/png/3-pass-512.png",
+      "hero": "02-boiler/art/3-pass.svg"
+    },
+    "dark": {
+      "16": "02-boiler/png/3-pass-dark-16.png",
+      "32": "02-boiler/png/3-pass-dark-32.png",
+      "512": "02-boiler/png/3-pass-dark-512.png",
+      "hero": "02-boiler/art/3-pass-dark.svg"
+    }
+  },
+  {
+    "id": "03-fold-2-pass",
+    "svg": "03-fold/2-pass.svg",
+    "ico": "03-fold/2-pass.ico",
+    "day": {
+      "16": "03-fold/png/2-pass-16.png",
+      "32": "03-fold/png/2-pass-32.png",
+      "512": "03-fold/png/2-pass-512.png",
+      "hero": "03-fold/art/2-pass.svg"
+    },
+    "dark": {
+      "16": "03-fold/png/2-pass-dark-16.png",
+      "32": "03-fold/png/2-pass-dark-32.png",
+      "512": "03-fold/png/2-pass-dark-512.png",
+      "hero": "03-fold/art/2-pass-dark.svg"
+    }
+  },
+  {
+    "id": "03-fold-3-pass",
+    "svg": "03-fold/3-pass.svg",
+    "ico": "03-fold/3-pass.ico",
+    "day": {
+      "16": "03-fold/png/3-pass-16.png",
+      "32": "03-fold/png/3-pass-32.png",
+      "512": "03-fold/png/3-pass-512.png",
+      "hero": "03-fold/art/3-pass.svg"
+    },
+    "dark": {
+      "16": "03-fold/png/3-pass-dark-16.png",
+      "32": "03-fold/png/3-pass-dark-32.png",
+      "512": "03-fold/png/3-pass-dark-512.png",
+      "hero": "03-fold/art/3-pass-dark.svg"
+    }
+  }
+];
+const names=["Пламя","Котёл в разрезе","Сгиб"];
+const tracks=[
+ ['M27 52H39A18 18 0 0 0 39 16H5','M24 54H47A11 11 0 0 0 47 32H16A10 10 0 0 1 16 12H59'],
+ ['M26 45H43A11 11 0 0 0 43 23H9','M23 47H48A7 7 0 0 0 48 33H16A6.5 6.5 0 0 1 16 20H56'],
+ ['M29 50H45L56 39V31L43 18H6','M24 52H48L57 43 46 32.5H10L7 30V23L18 12.5H58']
+];
+const $=id=>document.getElementById(id);
+let choice=1,night=window.matchMedia('(prefers-color-scheme:dark)').matches;
+const note=n=>n===2?'Два хода':'Три хода';
+let html='';
+for(let k=0;k<3;k++){
+ html+='<h2 class="title" style="grid-column:'+(k+2)+';grid-row:1"><span>0'+(k+1)+'</span>'+names[k]+'</h2>';
+ for(let n=2;n<=3;n++){
+  const i=2*k+n-2;
+  const stroke=k===1?(n===2?'#445263':'#104BAA'):'#FFF';
+  html+='<button type="button" class="compare" aria-label="'+names[k]+', '+note(n).toLowerCase()+'" style="grid-row:'+n+';grid-column:'+(k+2)+';--dur:'+(n===2?'2.2s':'3.1s')+'">'+
+   '<span class="mobile '+(n===2?'two':'three')+'">'+note(n)+'</span>'+
+   '<span class="mark"><img id="hero'+i+'" alt=""><svg viewBox="0 0 64 64" aria-hidden="true"><path d="'+tracks[k][n-2]+'" fill="none" stroke="'+stroke+'" stroke-width="'+(k===1?2.35:3.25)+'" stroke-linecap="round" pathLength="100" stroke-dasharray="5 110"/></svg></span>'+
+   '<span class="sizes">'+[16,32].map(s=>'<span class="sample"><img id="p'+i+'-'+s+'" alt="" width="'+s+'" height="'+s+'"><span>'+s+' px</span></span>').join('')+'</span></button>';
+ }
+}
+$('board').innerHTML=html+'<div class="rowtitle two" style="grid-column:1;grid-row:2"><h3>Два хода</h3><p>Один разворот</p></div><div class="rowtitle three" style="grid-column:1;grid-row:3"><h3>Три хода</h3><p>Два разворота</p></div>';
+const tiles=Array.from(document.querySelectorAll('.compare'));
+function select(i){
+ choice=i;
+ const a=artwork[i],set=night?a.dark:a.day;
+ tiles.forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)));
+ $('small').src=set[16];
+ $('tab-icon').href=set[16];
+ const title=names[Math.floor(i/2)]+' · '+note(2+i%2);
+ $('selection').textContent=title;
+ document.title=title+' | PREMIUM';
+ for(const kind of ['svg','ico','png']){
+   const link=$(kind);
+   link.href=kind==='png'?set[512]:a[kind];
+   link.download='premium-'+a.id+(kind==='png'?(night?'-dark-512':'-512'):'')+'.'+kind;
+ }
+}
+function render(){
+ document.body.classList.toggle('night',night);
+ $('theme').setAttribute('aria-pressed',String(night));
+ $('theme').querySelector('span').textContent=night?'Светлый фон':'Тёмный фон';
+ artwork.forEach((a,i)=>{
+   const set=night?a.dark:a.day;
+   $('hero'+i).src=set.hero;
+   for(const s of [16,32])$('p'+i+'-'+s).src=set[s];
+ });
+ select(choice);
+}
+tiles.forEach((btn,i)=>btn.addEventListener('click',()=>select(i)));
+$('theme').addEventListener('click',()=>{night=!night;render()});
+$('flow').addEventListener('click',()=>{
+ const moving=document.body.classList.toggle('moving');
+ $('flow').setAttribute('aria-pressed',String(moving));
+ $('flow').querySelector('span').textContent=moving?'Остановить':'Показать движение';
+ $('flow').querySelector('path').setAttribute('d',moving?'M3 2H7V14H3ZM9 2H13V14H9Z':'M3 1 15 8 3 15Z');
+});
+render();
+</script>
+</body>
+</html>

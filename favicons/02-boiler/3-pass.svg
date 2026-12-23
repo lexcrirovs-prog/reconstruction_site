@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Котёл в разрезе · Три хода дымовых газов</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .kp23c0 { stop-color: #438EF2 }
+      .kp23c1 { stop-color: #2055D0 }
+    }
+    @media (max-width: 20px) {
+      .kp23-full { display: none }
+      .kp23-small { display: inline }
+    }
+  </style>
+  <defs>
+    <linearGradient id="kp23-enamel" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="50" y2="63"><stop offset="0" stop-color="#1866E3" class="kp23c0"/><stop offset="1" stop-color="#1A3DB1" class="kp23c1"/></linearGradient>
+  </defs>
+  <g class="kp23-full">
+    <path d="M12 10H52A12 12 0 0 1 64 22V45A12 12 0 0 1 52 57H12A12 12 0 0 1 0 45V22A12 12 0 0 1 12 10Z M9 12V3H21V12Z M43 12V3H55V12Z M10 56H22L20 62H10Z M42 56H54V62H44Z" fill="url(#kp23-enamel)"/>
+    <path d="M59 20 48 13V17H16A9.5 9.5 0 0 0 16 36H48A4 4 0 1 1 48 44H21Q22 47 20 50H48A10 10 0 1 0 48 30H16A3.5 3.5 0 1 1 16 23H48V27Z" fill="#fff"/>
+    <path d="M8.5 30C3.8 28.6 .3 24.7 .3 19.7C.3 12.2 9.2 9.1 8.1 0C15.1 3.6 18 9.3 16.6 15.2C18.7 14.2 20.3 12.1 20.8 9.4C27.2 18.3 23.9 27.2 15.5 30C20.3 23.7 13.2 20.3 12.4 16.3C11.6 21.2 4.4 23.8 8.5 30Z" fill="#fff" transform="translate(6.5 38.2) scale(0.4792)"/>
+  </g>
+  <g class="kp23-small" display="none">
+    <path d="M8 8H56Q64 8 64 18V48Q64 56 56 56H8Q0 56 0 48V18Q0 8 8 8Z M8 9V0H20V9Z M44 9V0H56V9Z M8 55H20V64H8Z M44 55H56V64H44Z" fill="url(#kp23-enamel)"/>
+    <path d="M60 19 44 9.5V16H16A9.5 9.5 0 0 0 16 35H48A3.5 3.5 0 0 1 48 42H22V48H48A9.5 9.5 0 1 0 48 29H16A3.5 3.5 0 1 1 16 22H44V28.5Z" fill="#fff"/>
+    <path d="M11 36Q25 50 12 50Q1 50 11 36Z" fill="#fff"/>
+  </g>
+</svg>
